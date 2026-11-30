@@ -1,0 +1,48 @@
+.o_sam_activity_reply_section {
+    width: 100%;
+
+    .o_sam_activity_reply_thread {
+        display: block;
+        width: 100%;
+
+        .o_kanban_renderer {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            min-height: 0;
+            padding: 0;
+            background: transparent;
+        }
+
+        .o_kanban_record {
+            width: 100% !important;
+            min-width: 0;
+            margin: 0 !important;
+            padding: 0;
+            border: 0;
+            box-shadow: none;
+            background: transparent;
+            cursor: default;
+        }
+    }
+
+    .o_sam_activity_reply_card {
+        width: 100%;
+        border: 1px solid var(--border-color, #dee2e6);
+        border-left: 3px solid var(--primary, #71639e);
+        border-radius: 0.5rem;
+        background-color: var(--body-bg, #fff);
+    }
+
+    .o_sam_activity_reply_meta {
+        line-height: 1.2;
+    }
+
+    .o_sam_activity_reply_body {
+        overflow-wrap: anywhere;
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+    }
+}

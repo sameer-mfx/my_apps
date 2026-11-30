@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sam_activity_reply_message_user,x_sam.activity.reply.message.user,model_x_sam_activity_reply_message,base.group_user,1,0,1,0
+access_sam_activity_reply_wizard_user,x_sam.activity.reply.wizard.user,model_x_sam_activity_reply_wizard,base.group_user,1,1,1,1

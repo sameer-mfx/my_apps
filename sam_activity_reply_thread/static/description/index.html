@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Activity Reply Thread</title>
+    <style>
+        body { margin: 0; color: #25213b; background: #fff; font-family: Inter, Arial, sans-serif; line-height: 1.6; }
+        .sam-wrap { max-width: 1120px; margin: 0 auto; padding: 24px; }
+        .sam-banner { display: block; width: 100%; border-radius: 22px; box-shadow: 0 18px 50px rgba(48, 36, 119, .18); }
+        .sam-section { padding: 64px 0; }
+        .sam-center { text-align: center; }
+        h1, h2, h3 { color: #2d2862; line-height: 1.2; }
+        h2 { margin: 0 0 16px; font-size: 34px; }
+        .sam-lead { max-width: 820px; margin: 18px auto 0; color: #625d78; font-size: 19px; }
+        .sam-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 34px; }
+        .sam-card { padding: 26px; border: 1px solid #ebe8f7; border-radius: 18px; background: #faf9ff; }
+        .sam-card h3 { margin-top: 0; }
+        .sam-icon { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; margin-bottom: 12px; border-radius: 13px; color: #fff; background: linear-gradient(135deg, #5146c7, #8a55dc); font-size: 22px; }
+        .sam-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 34px; counter-reset: step; }
+        .sam-step { position: relative; padding: 24px; border-radius: 16px; background: #f3f0ff; }
+        .sam-step::before { counter-increment: step; content: counter(step); display: block; width: 34px; height: 34px; margin: 0 auto 12px; border-radius: 50%; color: #fff; background: #6b4ed8; font-weight: 700; line-height: 34px; text-align: center; }
+        .sam-shot-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; margin-top: 34px; align-items: start; }
+        .sam-shot { margin: 0; padding: 14px; border: 1px solid #e8e4f5; border-radius: 18px; background: #fff; box-shadow: 0 12px 35px rgba(47, 38, 102, .10); }
+        .sam-shot img { display: block; width: 100%; height: auto; border-radius: 10px; }
+        .sam-shot figcaption { padding: 12px 6px 2px; color: #625d78; font-size: 14px; text-align: center; }
+        .sam-shot-wide { margin-top: 22px; }
+        .sam-compare { width: 100%; margin-top: 34px; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid #e5e0f5; border-radius: 18px; }
+        .sam-compare th, .sam-compare td { padding: 18px 20px; border-right: 1px solid #e9e5f6; border-bottom: 1px solid #e9e5f6; text-align: left; vertical-align: top; }
+        .sam-compare th { color: #fff; background: #5146a6; }
+        .sam-compare th:first-child { background: #373253; }
+        .sam-compare tr:last-child td { border-bottom: 0; }
+        .sam-compare th:last-child, .sam-compare td:last-child { border-right: 0; }
+        .sam-compare td:last-child { color: #37306f; background: #f6f3ff; font-weight: 600; }
+        .sam-faq { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 34px; text-align: left; }
+        .sam-faq article { padding: 24px; border: 1px solid #ebe8f7; border-radius: 16px; background: #faf9ff; }
+        .sam-faq h3 { margin: 0 0 8px; font-size: 18px; }
+        .sam-faq p { margin: 0; color: #625d78; }
+        .sam-note { padding: 28px; border-left: 5px solid #ff7b72; border-radius: 14px; background: #fff5f3; }
+        .sam-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+        .sam-tag { padding: 8px 14px; border-radius: 999px; color: #5146a6; background: #eeebff; font-weight: 600; }
+        @media (max-width: 800px) { .sam-grid, .sam-flow, .sam-shot-grid, .sam-faq { grid-template-columns: 1fr; } .sam-section { padding: 42px 0; } h2 { font-size: 28px; } .sam-compare th, .sam-compare td { padding: 12px; font-size: 14px; } }
+    </style>
+</head>
+<body>
+    <div class="sam-wrap">
+        <img class="sam-banner" src="banner.png" alt="Activity Reply Thread for Odoo">
+
+        <section class="sam-section sam-center">
+            <h2>Turn every activity into a focused conversation</h2>
+            <p class="sam-lead">Keep questions, answers, and decisions beside the scheduled action they belong to. Activity Reply Thread gives creators and assignees a simple way to collaborate without losing context across chat messages or email.</p>
+            <div class="sam-tags">
+                <span class="sam-tag">Odoo 18</span>
+                <span class="sam-tag">Community &amp; Enterprise</span>
+                <span class="sam-tag">Native UI</span>
+                <span class="sam-tag">Participant-only access</span>
+            </div>
+        </section>
+
+        <section class="sam-section">
+            <div class="sam-center">
+                <h2>See it working in Odoo 18</h2>
+                <p class="sam-lead">These screenshots come from the live Odoo 18 interface and show the installed add-on in its real workflow.</p>
+            </div>
+            <div class="sam-shot-grid">
+                <figure class="sam-shot">
+                    <img src="screenshots/chatter_reply_action.png" alt="Reply action on a planned Odoo activity">
+                    <figcaption>Reply directly from a planned activity in the chatter.</figcaption>
+                </figure>
+                <figure class="sam-shot">
+                    <img src="screenshots/reply_composer.png" alt="Activity reply composer in Odoo 18">
+                    <figcaption>Write a formatted response in a focused modal.</figcaption>
+                </figure>
+            </div>
+            <figure class="sam-shot sam-shot-wide">
+                <img src="screenshots/activity_conversation.png" alt="Complete activity reply conversation in Odoo 18">
+                <figcaption>Review the ordered conversation, authors, timestamps, and activity context in one place.</figcaption>
+            </figure>
+        </section>
+
+        <section class="sam-section">
+            <div class="sam-center">
+                <h2>Built for practical teamwork</h2>
+                <p class="sam-lead">A lightweight addition that improves activity coordination without changing the way your team already works.</p>
+            </div>
+            <div class="sam-grid">
+                <article class="sam-card"><span class="sam-icon">&#8630;</span><h3>Reply from the chatter</h3><p>Open the reply composer directly from an activity card and continue working on the same business record.</p></article>
+                <article class="sam-card"><span class="sam-icon">&#9776;</span><h3>Review the thread</h3><p>See the ordered conversation inside the activity form, with author, timestamp, and formatted message content.</p></article>
+                <article class="sam-card"><span class="sam-icon">&#128274;</span><h3>Protect activity context</h3><p>Only the creator and assigned internal user can read or add replies. Server checks enforce the rule on every message.</p></article>
+                <article class="sam-card"><span class="sam-icon">&#10003;</span><h3>Respect activity status</h3><p>Replies are accepted only while the activity is active, preventing accidental updates to closed work.</p></article>
+                <article class="sam-card"><span class="sam-icon">&#9998;</span><h3>Write rich replies</h3><p>Use Odoo's HTML editor for readable notes while built-in sanitization keeps stored content safe.</p></article>
+                <article class="sam-card"><span class="sam-icon">&#9881;</span><h3>Install and go</h3><p>No configuration menu is required. Install the add-on and the Reply action becomes available on eligible activities.</p></article>
+            </div>
+        </section>
+
+        <section class="sam-section sam-center">
+            <h2>A familiar four-step workflow</h2>
+            <div class="sam-flow">
+                <div class="sam-step"><strong>Schedule</strong><br>Plan an activity on a customer, lead, task, order, or other supported record.</div>
+                <div class="sam-step"><strong>Reply</strong><br>The creator or assignee opens the reply composer from the activity.</div>
+                <div class="sam-step"><strong>Collaborate</strong><br>Add clear, formatted responses while the activity remains open.</div>
+                <div class="sam-step"><strong>Review</strong><br>Open the activity form whenever the complete conversation is needed.</div>
+            </div>
+        </section>
+
+        <section class="sam-section">
+            <div class="sam-center">
+                <h2>Keep the conversation where the work happens</h2>
+                <p class="sam-lead">Use the right communication layer for short, focused coordination around one scheduled action.</p>
+            </div>
+            <table class="sam-compare">
+                <thead>
+                    <tr><th>Without the add-on</th><th>With Activity Reply Thread</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>An activity contains a single instruction or note.</td><td>Creators and assignees can continue a structured reply thread.</td></tr>
+                    <tr><td>General chatter messages discuss the complete business record.</td><td>Replies stay focused on the individual scheduled activity.</td></tr>
+                    <tr><td>Questions may move to email or chat and lose their Odoo context.</td><td>Questions and decisions remain beside the action that prompted them.</td></tr>
+                    <tr><td>Visibility follows the broader communication channel.</td><td>Participant-only rules protect the activity conversation.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="sam-section">
+            <div class="sam-note"><strong>Designed with security in depth.</strong> Access controls and a participant record rule protect reply records. A second server-side validation checks activity access, participation, and open status before every reply is created.</div>
+        </section>
+
+        <section class="sam-section sam-center">
+            <h2>Ideal for sales, service, approvals, and operations</h2>
+            <p class="sam-lead">Clarify a follow-up, coordinate a review, capture a handover, or keep a short decision trail attached to the work that triggered it.</p>
+            <div class="sam-tags">
+                <span class="sam-tag">Sales follow-ups</span>
+                <span class="sam-tag">Document reviews</span>
+                <span class="sam-tag">Task handovers</span>
+                <span class="sam-tag">Approval questions</span>
+                <span class="sam-tag">Operational coordination</span>
+            </div>
+        </section>
+
+        <section class="sam-section sam-center">
+            <h2>Frequently asked questions</h2>
+            <div class="sam-faq">
+                <article><h3>Where does the Reply action appear?</h3><p>It appears on eligible planned activity cards in the chatter and on the activity form.</p></article>
+                <article><h3>Who can read and reply?</h3><p>The activity creator and assigned active internal user. Access is enforced by record rules and server checks.</p></article>
+                <article><h3>Does it work across Odoo apps?</h3><p>Yes. It extends the standard Odoo activity model, so it works wherever the standard activity feature is available.</p></article>
+                <article><h3>Is configuration required?</h3><p>No. Install the add-on and the reply workflow becomes available automatically.</p></article>
+                <article><h3>Can users reply after completion?</h3><p>No. Closed activities become read-only, which prevents changes after the work is finished.</p></article>
+                <article><h3>What happens if an activity is deleted?</h3><p>Its replies are removed with it. Activity types that retain completed activities also retain their read-only threads.</p></article>
+            </div>
+        </section>
+
+        <section class="sam-section sam-center">
+            <h2>Compatibility</h2>
+            <p class="sam-lead">Built and validated for Odoo 18.0 Community and Enterprise. Requires the standard <strong>mail</strong> application. Licensed under LGPL-3.</p>
+        </section>
+    </div>
+</body>
+</html>
