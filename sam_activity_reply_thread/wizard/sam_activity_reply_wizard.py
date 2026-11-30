@@ -4,7 +4,7 @@ from odoo.tools import is_html_empty
 
 
 class SamActivityReplyWizard(models.TransientModel):
-    _name = "x_sam.activity.reply.wizard"
+    _name = "sam.activity.reply.wizard"
     _description = "Reply to Activity"
 
     activity_id = fields.Many2one(
@@ -25,7 +25,7 @@ class SamActivityReplyWizard(models.TransientModel):
         if is_html_empty(self.body):
             raise ValidationError(_("Please enter a reply message."))
 
-        self.env["x_sam.activity.reply.message"].create(
+        self.env["sam.activity.reply.message"].create(
             {
                 "activity_id": self.activity_id.id,
                 "body": self.body,

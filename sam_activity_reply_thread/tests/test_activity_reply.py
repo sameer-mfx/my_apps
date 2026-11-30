@@ -25,7 +25,7 @@ class TestActivityReply(TransactionCase):
         )
 
     def test_participant_can_create_reply(self):
-        reply = self.env["x_sam.activity.reply.message"].create(
+        reply = self.env["sam.activity.reply.message"].create(
             {
                 "activity_id": self.activity.id,
                 "author_id": self.other_user.id,
@@ -39,7 +39,7 @@ class TestActivityReply(TransactionCase):
 
     def test_empty_reply_is_rejected(self):
         with self.assertRaises(ValidationError):
-            self.env["x_sam.activity.reply.message"].create(
+            self.env["sam.activity.reply.message"].create(
                 {
                     "activity_id": self.activity.id,
                     "body": "<p><br></p>",
@@ -48,7 +48,7 @@ class TestActivityReply(TransactionCase):
 
     def test_non_participant_cannot_reply(self):
         with self.assertRaises(AccessError):
-            self.env["x_sam.activity.reply.message"].with_user(
+            self.env["sam.activity.reply.message"].with_user(
                 self.other_user
             ).create(
                 {
@@ -60,7 +60,7 @@ class TestActivityReply(TransactionCase):
     def test_closed_activity_cannot_receive_reply(self):
         self.activity.active = False
         with self.assertRaises(UserError):
-            self.env["x_sam.activity.reply.message"].create(
+            self.env["sam.activity.reply.message"].create(
                 {
                     "activity_id": self.activity.id,
                     "body": "<p>Too late</p>",

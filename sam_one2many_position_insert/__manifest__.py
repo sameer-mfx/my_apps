@@ -10,16 +10,18 @@ configured sequence field is resequenced using Odoo's native list model.
     "category": "Productivity",
     "author": "Sameer",
     "maintainer": "Sameer",
+    "price": 29.0,
+    "currency": "USD",
     "license": "LGPL-3",
     "depends": ["web"],
     "assets": {
         "web.assets_backend": [
-            "one2many_position_insert/static/src/js/list_renderer_position_insert.js",
-            "one2many_position_insert/static/src/xml/list_renderer_position_insert.xml",
-            "one2many_position_insert/static/src/scss/list_renderer_position_insert.scss",
+            "sam_one2many_position_insert/static/src/js/list_renderer_position_insert.js",
+            "sam_one2many_position_insert/static/src/xml/list_renderer_position_insert.xml",
+            "sam_one2many_position_insert/static/src/scss/list_renderer_position_insert.scss",
         ],
         "web.assets_unit_tests": [
-            "one2many_position_insert/static/tests/**/*.test.js",
+            "sam_one2many_position_insert/static/tests/**/*.test.js",
         ],
     },
     "images": ["static/description/banner.png"],

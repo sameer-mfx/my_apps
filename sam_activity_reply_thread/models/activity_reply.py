@@ -4,7 +4,7 @@ from odoo.tools import is_html_empty
 
 
 class SamActivityReplyMessage(models.Model):
-    _name = "x_sam.activity.reply.message"
+    _name = "sam.activity.reply.message"
     _description = "Activity Reply Message"
     _order = "create_date ASC, id ASC"
     _rec_name = "activity_id"

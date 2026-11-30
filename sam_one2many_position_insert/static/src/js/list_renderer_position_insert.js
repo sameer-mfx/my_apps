@@ -3,12 +3,12 @@
 import { patch } from "@web/core/utils/patch";
 import { ListRenderer } from "@web/views/list/list_renderer";
 
-const POSITION_INSERT_CLASS = "o_one2many_position_insert";
+const POSITION_INSERT_CLASS = "o_sam_one2many_position_insert";
 
 patch(ListRenderer.prototype, {
     /**
      * Return the handle field when the embedded list opts in with the
-     * schema-safe ``o_one2many_position_insert`` XML class.
+     * schema-safe ``o_sam_one2many_position_insert`` XML class.
      *
      * @returns {string | null}
      */

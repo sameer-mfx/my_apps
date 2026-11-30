@@ -1,5 +1,4 @@
 from odoo import _, api, fields, models
-from odoo.addons.mail.tools.discuss import Store
 from odoo.exceptions import AccessError, UserError
 
 
@@ -7,7 +6,7 @@ class MailActivity(models.Model):
     _inherit = "mail.activity"
 
     sam_reply_ids = fields.One2many(
-        comodel_name="x_sam.activity.reply.message",
+        comodel_name="sam.activity.reply.message",
         inverse_name="activity_id",
         string="Conversation",
         copy=False,
@@ -60,7 +59,7 @@ class MailActivity(models.Model):
         return {
             "name": _("Reply to Activity"),
             "type": "ir.actions.act_window",
-            "res_model": "x_sam.activity.reply.wizard",
+            "res_model": "sam.activity.reply.wizard",
             "view_mode": "form",
             "views": [(view.id, "form")],
             "target": "new",

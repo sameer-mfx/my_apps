@@ -6,10 +6,12 @@ Keep activity follow-ups in context with participant-only reply threads.
 Reply from activity cards or the activity form and retain the conversation
 alongside the scheduled activity.
     """,
-    "version": "17.0.1.0.0",
+    "version": "19.0.1.0.0",
     "category": "Discuss",
     "author": "Sameer",
     "maintainer": "Sameer",
+    "price": 49.0,
+    "currency": "USD",
     "license": "LGPL-3",
     "depends": ["mail"],
     "data": [

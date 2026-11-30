@@ -27,7 +27,7 @@ works with an unsaved parent form.
 
 The plus action requires all of the following:
 
-- `o_one2many_position_insert` is present in the embedded `<list>` class;
+- `o_sam_one2many_position_insert` is present in the embedded `<list>` class;
 - the renderer is displaying a One2many field (not a Many2many field);
 - inline editing is enabled;
 - the One2many field is not readonly;

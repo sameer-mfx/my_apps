@@ -1,6 +1,6 @@
 # One2many Position Insert for Odoo 19
 
-`one2many_position_insert` adds an opt-in **+** action immediately before the
+`sam_one2many_position_insert` adds an opt-in **+** action immediately before the
 standard delete icon in editable One2many list views. Clicking the action
 creates a normal One2many record below the selected row and resequences the
 configured ordering field with Odoo's native relational list operations.
@@ -33,7 +33,7 @@ uses that list's active handle field:
 
 ```xml
 <field name="line_ids">
-    <list editable="bottom" class="o_one2many_position_insert">
+    <list editable="bottom" class="o_sam_one2many_position_insert">
         <field name="sequence" widget="handle"/>
         <field name="name"/>
     </list>
@@ -56,13 +56,13 @@ from a small view inheritance in a Sales customization module:
     <field name="inherit_id" ref="sale.view_order_form"/>
     <field name="arch" type="xml">
         <xpath expr="//field[@name='order_line']/list" position="attributes">
-            <attribute name="class" add="o_one2many_position_insert" separator=" "/>
+            <attribute name="class" add="o_sam_one2many_position_insert" separator=" "/>
         </xpath>
     </field>
 </record>
 ```
 
-That customization depends on `one2many_position_insert` and the relevant Sales
+That customization depends on `sam_one2many_position_insert` and the relevant Sales
 modules. No custom JavaScript is required.
 
 ## Models without an ordering field

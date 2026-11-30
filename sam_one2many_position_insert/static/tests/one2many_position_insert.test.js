@@ -10,17 +10,17 @@ import {
     mountView,
 } from "@web/../tests/web_test_helpers";
 
-import "@one2many_position_insert/js/list_renderer_position_insert";
+import "@sam_one2many_position_insert/js/list_renderer_position_insert";
 
 class PositionParent extends models.Model {
-    _name = "x_position.parent";
+    _name = "sam.position.parent";
 
     name = fields.Char();
     line_ids = fields.One2many({
-        relation: "x_position.line",
+        relation: "sam.position.line",
         relation_field: "parent_id",
     });
-    tag_ids = fields.Many2many({ relation: "x_position.line" });
+    tag_ids = fields.Many2many({ relation: "sam.position.line" });
 
     _records = [
         {
@@ -33,11 +33,11 @@ class PositionParent extends models.Model {
 }
 
 class PositionLine extends models.Model {
-    _name = "x_position.line";
+    _name = "sam.position.line";
 
     name = fields.Char();
     sequence = fields.Integer({ default: 10 });
-    parent_id = fields.Many2one({ relation: "x_position.parent" });
+    parent_id = fields.Many2one({ relation: "sam.position.parent" });
 
     _records = [
         { id: 1, name: "Product A", sequence: 10, parent_id: 1 },
@@ -53,7 +53,7 @@ const enabledArch = `
     <form>
         <field name="name"/>
         <field name="line_ids">
-            <list editable="bottom" class="o_one2many_position_insert">
+            <list editable="bottom" class="o_sam_one2many_position_insert">
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
             </list>
@@ -64,13 +64,13 @@ const enabledArch = `
 test("inserts a new One2many line immediately below the selected row", async () => {
     await mountView({
         type: "form",
-        resModel: "x_position.parent",
+        resModel: "sam.position.parent",
         resId: 1,
         arch: enabledArch,
     });
 
-    expect(".o_one2many_position_insert").toHaveCount(4);
-    await contains(".o_data_row:eq(1) .o_one2many_position_insert").click();
+    expect(".o_sam_one2many_position_insert").toHaveCount(4);
+    await contains(".o_data_row:eq(1) .o_sam_one2many_position_insert").click();
 
     expect(".o_data_row").toHaveCount(5);
     expect(".o_data_row:eq(2)").toHaveClass("o_selected_row");
@@ -96,13 +96,13 @@ test("inserts a new One2many line immediately below the selected row", async () 
 test("supports virtual lines on an unsaved parent record", async () => {
     await mountView({
         type: "form",
-        resModel: "x_position.parent",
+        resModel: "sam.position.parent",
         arch: enabledArch,
     });
 
     await contains(".o_field_x2many_list_row_add a").click();
     await contains(".o_selected_row [name='name'] input").edit("Virtual Product");
-    await contains(".o_data_row .o_one2many_position_insert").click();
+    await contains(".o_data_row .o_sam_one2many_position_insert").click();
 
     expect(".o_data_row").toHaveCount(2);
     expect(".o_data_row:eq(1)").toHaveClass("o_selected_row");
@@ -111,12 +111,12 @@ test("supports virtual lines on an unsaved parent record", async () => {
 test("uses the same per-record invisibility as the delete action", async () => {
     await mountView({
         type: "form",
-        resModel: "x_position.parent",
+        resModel: "sam.position.parent",
         resId: 1,
         arch: `
             <form>
                 <field name="line_ids">
-                    <list editable="bottom" class="o_one2many_position_insert">
+                    <list editable="bottom" class="o_sam_one2many_position_insert">
                         <field name="sequence" widget="handle"/>
                         <field name="name"/>
                         <control>
@@ -128,20 +128,20 @@ test("uses the same per-record invisibility as the delete action", async () => {
         `,
     });
 
-    expect(".o_one2many_position_insert").toHaveCount(3);
-    expect(".o_data_row:eq(1) .o_one2many_position_insert").toHaveCount(0);
+    expect(".o_sam_one2many_position_insert").toHaveCount(3);
+    expect(".o_data_row:eq(1) .o_sam_one2many_position_insert").toHaveCount(0);
     expect(".o_data_row:eq(1) button[name='delete']").toHaveCount(0);
 });
 
 test("hides the insert action when the One2many is readonly", async () => {
     await mountView({
         type: "form",
-        resModel: "x_position.parent",
+        resModel: "sam.position.parent",
         resId: 1,
         arch: `
             <form>
                 <field name="line_ids" readonly="1">
-                    <list editable="bottom" class="o_one2many_position_insert">
+                    <list editable="bottom" class="o_sam_one2many_position_insert">
                         <field name="sequence" widget="handle"/>
                         <field name="name"/>
                     </list>
@@ -150,14 +150,14 @@ test("hides the insert action when the One2many is readonly", async () => {
         `,
     });
 
-    expect(".o_one2many_position_insert").toHaveCount(0);
+    expect(".o_sam_one2many_position_insert").toHaveCount(0);
     expect("button[name='delete']").toHaveCount(0);
 });
 
 test("follows disabled delete access", async () => {
     await mountView({
         type: "form",
-        resModel: "x_position.parent",
+        resModel: "sam.position.parent",
         resId: 1,
         arch: `
             <form>
@@ -165,7 +165,7 @@ test("follows disabled delete access", async () => {
                     <list
                         editable="bottom"
                         delete="0"
-                        class="o_one2many_position_insert"
+                        class="o_sam_one2many_position_insert"
                     >
                         <field name="sequence" widget="handle"/>
                         <field name="name"/>
@@ -175,19 +175,19 @@ test("follows disabled delete access", async () => {
         `,
     });
 
-    expect(".o_one2many_position_insert").toHaveCount(0);
+    expect(".o_sam_one2many_position_insert").toHaveCount(0);
     expect("button[name='delete']").toHaveCount(0);
 });
 
 test("requires create access and an explicit opt-in class", async () => {
     await mountView({
         type: "form",
-        resModel: "x_position.parent",
+        resModel: "sam.position.parent",
         resId: 1,
         arch: `
             <form>
                 <field name="line_ids">
-                    <list editable="bottom" create="0" class="o_one2many_position_insert">
+                    <list editable="bottom" create="0" class="o_sam_one2many_position_insert">
                         <field name="sequence" widget="handle"/>
                         <field name="name"/>
                     </list>
@@ -196,14 +196,14 @@ test("requires create access and an explicit opt-in class", async () => {
         `,
     });
 
-    expect(".o_one2many_position_insert").toHaveCount(0);
+    expect(".o_sam_one2many_position_insert").toHaveCount(0);
     expect("button[name='delete']").toHaveCount(4);
 });
 
 test("does not affect One2many lists without the opt-in class", async () => {
     await mountView({
         type: "form",
-        resModel: "x_position.parent",
+        resModel: "sam.position.parent",
         resId: 1,
         arch: `
             <form>
@@ -217,19 +217,19 @@ test("does not affect One2many lists without the opt-in class", async () => {
         `,
     });
 
-    expect(".o_one2many_position_insert").toHaveCount(0);
+    expect(".o_sam_one2many_position_insert").toHaveCount(0);
     expect("button[name='delete']").toHaveCount(4);
 });
 
 test("requires a valid handle field", async () => {
     await mountView({
         type: "form",
-        resModel: "x_position.parent",
+        resModel: "sam.position.parent",
         resId: 1,
         arch: `
             <form>
                 <field name="line_ids">
-                    <list editable="bottom" class="o_one2many_position_insert">
+                    <list editable="bottom" class="o_sam_one2many_position_insert">
                         <field name="sequence"/>
                         <field name="name"/>
                     </list>
@@ -238,19 +238,19 @@ test("requires a valid handle field", async () => {
         `,
     });
 
-    expect(".o_one2many_position_insert").toHaveCount(0);
+    expect(".o_sam_one2many_position_insert").toHaveCount(0);
     expect("button[name='delete']").toHaveCount(4);
 });
 
 test("does not activate on Many2many fields", async () => {
     await mountView({
         type: "form",
-        resModel: "x_position.parent",
+        resModel: "sam.position.parent",
         resId: 1,
         arch: `
             <form>
                 <field name="tag_ids">
-                    <list editable="bottom" class="o_one2many_position_insert">
+                    <list editable="bottom" class="o_sam_one2many_position_insert">
                         <field name="sequence" widget="handle"/>
                         <field name="name"/>
                     </list>
@@ -259,5 +259,5 @@ test("does not activate on Many2many fields", async () => {
         `,
     });
 
-    expect(".o_one2many_position_insert").toHaveCount(0);
+    expect(".o_sam_one2many_position_insert").toHaveCount(0);
 });

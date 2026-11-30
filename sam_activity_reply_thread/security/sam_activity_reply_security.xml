@@ -2,7 +2,7 @@
 <odoo>
     <record id="sam_activity_reply_message_participant_rule" model="ir.rule">
         <field name="name">Activity replies: participants only</field>
-        <field name="model_id" ref="model_x_sam_activity_reply_message"/>
+        <field name="model_id" ref="model_sam_activity_reply_message"/>
         <field name="global" eval="True"/>
         <field name="domain_force">['|', ('activity_id.create_uid', '=', user.id), ('activity_id.user_id', '=', user.id)]</field>
         <field name="perm_read" eval="True"/>

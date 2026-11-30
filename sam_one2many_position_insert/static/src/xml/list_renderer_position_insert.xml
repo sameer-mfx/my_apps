@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t
-        t-name="one2many_position_insert.ListRendererRecordRow"
+        t-name="sam_one2many_position_insert.ListRendererRecordRow"
         t-inherit="web.ListRenderer.RecordRow"
         t-inherit-mode="extension"
     >
@@ -9,7 +9,7 @@
             <button
                 t-if="hasDeleteButton and this.canInsertOne2manyLineAfter(record)"
                 type="button"
-                class="fa fa-plus o_one2many_position_insert d-print-none"
+                class="fa fa-plus o_sam_one2many_position_insert d-print-none"
                 name="position_insert"
                 title="Insert line below"
                 aria-label="Insert line below"
