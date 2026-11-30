@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t
+        t-name="sam_activity_reply_thread.ActivityReplyButton"
+        t-inherit="mail.Activity"
+        t-inherit-mode="extension"
+    >
+        <xpath expr="//t[@name='tools']/button[hasclass('o-mail-Activity-markDone')]" position="after">
+            <button
+                t-if="props.activity.sam_can_reply"
+                type="button"
+                class="o-mail-Activity-reply btn btn-link text-action p-0 me-3"
+                t-on-click.stop.prevent="onClickSamReply"
+            >
+                <i class="fa fa-reply"/> Reply
+            </button>
+        </xpath>
+    </t>
+</templates>

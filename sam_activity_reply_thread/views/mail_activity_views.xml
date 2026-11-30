@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_activity_view_form_popup_sam_reply_thread" model="ir.ui.view">
+        <field name="name">mail.activity.form.popup.sam.reply.thread</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="mail.mail_activity_view_form_popup"/>
+        <field name="priority" eval="90"/>
+        <field name="arch" type="xml">
+            <field name="note" position="after">
+                <field name="sam_can_reply" invisible="1"/>
+                <div class="o_sam_activity_reply_section mt-3" invisible="not id">
+                    <separator string="Conversation"/>
+                    <div
+                        class="o_sam_activity_reply_empty text-muted py-2"
+                        invisible="sam_reply_ids"
+                    >
+                        No replies yet.
+                    </div>
+                    <field
+                        name="sam_reply_ids"
+                        class="o_sam_activity_reply_thread w-100"
+                        nolabel="1"
+                        readonly="1"
+                        invisible="not sam_reply_ids"
+                    >
+                        <kanban
+                            class="o_sam_activity_reply_kanban"
+                            create="false"
+                            edit="false"
+                            delete="false"
+                            records_draggable="false"
+                        >
+                            <field name="author_id"/>
+                            <field name="body"/>
+                            <field name="create_date"/>
+                            <templates>
+                                <t t-name="card">
+                                    <div class="o_sam_activity_reply_card p-3">
+                                        <div class="d-flex align-items-start gap-2">
+                                            <img
+                                                t-if="record.author_id.raw_value"
+                                                t-att-src="kanban_image('res.users', 'avatar_128', record.author_id.raw_value)"
+                                                class="o_sam_activity_reply_avatar rounded-circle flex-shrink-0"
+                                                alt="Author"
+                                            />
+                                            <div class="min-w-0 flex-grow-1">
+                                                <div class="o_sam_activity_reply_meta d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                                    <strong t-esc="record.author_id.value"/>
+                                                    <small class="text-muted">
+                                                        <field name="create_date"/>
+                                                    </small>
+                                                </div>
+                                                <div class="o_sam_activity_reply_body mt-1 text-break">
+                                                    <field name="body" widget="html"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </templates>
+                        </kanban>
+                    </field>
+                    <div class="d-flex justify-content-end mt-2">
+                        <button
+                            name="action_open_sam_activity_reply_wizard"
+                            string="Reply"
+                            type="object"
+                            class="btn btn-primary"
+                            invisible="not sam_can_reply"
+                            data-hotkey="r"
+                        />
+                    </div>
+                </div>
+            </field>
+        </field>
+    </record>
+</odoo>

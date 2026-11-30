@@ -1,0 +1,29 @@
+{
+    "name": "One2many Position Insert",
+    "summary": "Insert One2many lines directly below any existing row",
+    "description": """
+Add an opt-in plus icon beside the standard delete action in editable
+One2many lists. New records are inserted below the selected row and the
+configured sequence field is resequenced using Odoo's native list model.
+    """,
+    "version": "19.0.1.0.0",
+    "category": "Productivity",
+    "author": "Sameer",
+    "maintainer": "Sameer",
+    "license": "LGPL-3",
+    "depends": ["web"],
+    "assets": {
+        "web.assets_backend": [
+            "one2many_position_insert/static/src/js/list_renderer_position_insert.js",
+            "one2many_position_insert/static/src/xml/list_renderer_position_insert.xml",
+            "one2many_position_insert/static/src/scss/list_renderer_position_insert.scss",
+        ],
+        "web.assets_unit_tests": [
+            "one2many_position_insert/static/tests/**/*.test.js",
+        ],
+    },
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "auto_install": False,
+    "application": False,
+}
