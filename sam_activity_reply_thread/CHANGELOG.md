@@ -9,3 +9,5 @@
 - Added server-side validation for permissions and empty messages.
 - Added automated transaction tests.
 - Added marketplace icon, banner, sales page, and user documentation.
+- Added live Odoo 19 screenshots for the activity card, reply dialog, and conversation.
+- Updated the embedded conversation avatar URL for Odoo 19's Kanban renderer.
