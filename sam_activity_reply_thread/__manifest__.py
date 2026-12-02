@@ -4,9 +4,9 @@
     "version": "17.0.1.0.0",
     "category": "Discuss",
     "author": "Sameer",
-    "license": "LGPL-3",
-    "price": 29.0,
-    "currency": "EUR",
+    "license": "OPL-1",
+    "price": 19.0,
+    "currency": "USD",
     "description": """
 Activity Reply Thread adds focused, participant-only conversations to Odoo
 scheduled activities. Activity creators and assignees can exchange replies from
