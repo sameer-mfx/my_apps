@@ -4,6 +4,11 @@
 
 - Set the Odoo Apps price to USD 19.00.
 - Added a buyer-focused comparison and FAQ section to the marketplace page.
+- Added functional screenshots to the manifest image gallery.
+- Clarified supported hosting, installation, upgrade, uninstallation, and
+  support expectations for buyers.
+- Added repeatable Odoo tests for reply permissions, validation, sanitization,
+  immutability, closed activities, and cascade deletion.
 
 ## 18.0.1.0.1
 

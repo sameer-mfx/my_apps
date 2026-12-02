@@ -14,7 +14,7 @@ its activity participants.
     "maintainer": "Sameer",
     "price": 19.00,
     "currency": "USD",
-    "license": "LGPL-3",
+    "license": "OPL-1",
     "depends": ["mail"],
     "data": [
         "security/sam_activity_reply_security.xml",
@@ -29,7 +29,12 @@ its activity participants.
             "sam_activity_reply_thread/static/src/scss/activity_reply_thread.scss",
         ],
     },
-    "images": ["static/description/banner.png"],
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshots/chatter_reply_action.png",
+        "static/description/screenshots/reply_composer.png",
+        "static/description/screenshots/activity_conversation.png",
+    ],
     "installable": True,
     "application": True,
     "auto_install": False,

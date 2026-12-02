@@ -37,8 +37,11 @@ reply is created, so access is enforced independently of the user interface.
 ## Compatibility
 
 - Odoo 18.0 Community and Enterprise
+- Odoo.sh and self-hosted/on-premise deployments
 - Dependency: `mail`
 - License: LGPL-3
+
+This add-on contains Python code and cannot be installed on Odoo Online (SaaS).
 
 ## Installation
 
@@ -47,6 +50,26 @@ list, search for **Activity Reply Thread**, and click **Activate**.
 
 After an upgrade, rebuild browser assets or perform a hard refresh if the new
 Reply action is not immediately visible.
+
+## Upgrade
+
+Replace the existing module directory with the new release, restart Odoo,
+update the Apps list, and upgrade **Activity Reply Thread**. Existing activity
+replies are retained during a normal module upgrade.
+
+## Uninstallation
+
+Uninstall the module from the Apps screen before removing its source directory.
+Uninstallation removes the module's stored activity reply records; export or
+back up any replies that must be retained.
+
+## Support
+
+For reproducible defects in advertised functionality, use the support or order
+discussion available from the Odoo Apps purchase page. Include the Odoo build,
+hosting type, reproduction steps, and the relevant server traceback where
+available. Customizations, migrations to other Odoo versions, and deployment
+services are outside the module's standard scope.
 
 ## Important behavior
 
