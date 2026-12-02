@@ -10,9 +10,9 @@ alongside the scheduled activity.
     "category": "Discuss",
     "author": "Sameer",
     "maintainer": "Sameer",
-    "price": 49.0,
+    "price": 19.0,
     "currency": "USD",
-    "license": "LGPL-3",
+    "license": "OPL-1",
     "depends": ["mail"],
     "data": [
         "security/sam_activity_reply_security.xml",

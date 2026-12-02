@@ -12,7 +12,7 @@ configured sequence field is resequenced using Odoo's native list model.
     "maintainer": "Sameer",
     "price": 29.0,
     "currency": "USD",
-    "license": "LGPL-3",
+    "license": "OPL-1",
     "depends": ["web"],
     "assets": {
         "web.assets_backend": [
