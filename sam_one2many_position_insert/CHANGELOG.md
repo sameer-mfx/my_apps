@@ -9,3 +9,4 @@
 - Added frontend regression tests and technical documentation.
 - Added live Odoo 19 before-and-after screenshots and customer documentation.
 - Redesigned the marketplace banner with embedded product name, benefit statement, and Odoo 19 badge.
+- Added focused annotations to the insertion-action and inserted-line marketplace screenshots.

@@ -11,3 +11,4 @@
 - Added marketplace icon, banner, sales page, and user documentation.
 - Added live Odoo 19 screenshots for the activity card, reply dialog, and conversation.
 - Updated the embedded conversation avatar URL for Odoo 19's Kanban renderer.
+- Added focused annotations to every marketplace screenshot so each customer benefit is immediately visible.
