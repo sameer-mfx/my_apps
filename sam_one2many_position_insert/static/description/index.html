@@ -1,0 +1,99 @@
+<section class="oe_container" style="max-width: 1100px; margin: 0 auto; font-family: Arial, sans-serif; color: #302631;">
+    <div class="oe_row oe_spaced" style="margin-bottom: 28px;">
+        <div class="oe_span12">
+            <img src="banner.png" alt="Insert a One2many line at any position" style="display: block; width: 100%; height: auto; border-radius: 20px;"/>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced" style="padding: 42px 24px; border-radius: 20px; background: linear-gradient(135deg, #4b2945, #875a7b); color: white;">
+        <div class="oe_span12" style="text-align: center;">
+            <img src="icon.png" alt="One2many Position Insert" style="width: 128px; height: 128px; border-radius: 24px; box-shadow: 0 14px 35px rgba(0, 0, 0, 0.22);"/>
+            <h1 style="font-size: 40px; margin: 22px 0 12px; color: white;">One2many Position Insert</h1>
+            <p style="font-size: 20px; line-height: 1.6; margin: 0 auto; max-width: 760px; color: #f8edf5;">
+                Insert a new line exactly where users need it—directly below any existing One2many row.
+            </p>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced" style="display: flex; flex-wrap: wrap; gap: 18px; padding: 36px 12px;">
+        <div style="flex: 1 1 280px; padding: 26px; border: 1px solid #eadfe8; border-radius: 16px;">
+            <h3 style="color: #6d4564;">Precise insertion</h3>
+            <p style="line-height: 1.7; color: #655b64;">A compact plus icon appears beside the standard delete action and inserts immediately below that row.</p>
+        </div>
+        <div style="flex: 1 1 280px; padding: 26px; border: 1px solid #eadfe8; border-radius: 16px;">
+            <h3 style="color: #6d4564;">Native sequencing</h3>
+            <p style="line-height: 1.7; color: #655b64;">Uses Odoo's normal One2many create, onchange, virtual-record, and resequence operations.</p>
+        </div>
+        <div style="flex: 1 1 280px; padding: 26px; border: 1px solid #eadfe8; border-radius: 16px;">
+            <h3 style="color: #6d4564;">XML opt-in</h3>
+            <p style="line-height: 1.7; color: #655b64;">Enable per list with <code>class="o_sam_one2many_position_insert"</code>. No per-field JavaScript is needed.</p>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced" style="padding: 30px; border-radius: 16px; background: #faf5f8;">
+        <div class="oe_span12">
+            <h2 style="color: #5b3b54;">Designed to respect standard behavior</h2>
+            <ul style="font-size: 17px; line-height: 1.9; color: #655b64;">
+                <li>Hides automatically on readonly forms.</li>
+                <li>Follows standard create and delete access restrictions.</li>
+                <li>Supports saved and unsaved parent records.</li>
+                <li>Preserves standard editing, deletion, sorting, and saving.</li>
+                <li>Leaves every list without the opt-in class unchanged.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced" style="padding: 42px 12px 12px; text-align: center;">
+        <div class="oe_span12">
+            <h2 style="font-size: 32px; margin: 0 0 12px; color: #5b3b54;">Live Odoo 18 demonstration</h2>
+            <p style="max-width: 780px; margin: 0 auto; font-size: 17px; line-height: 1.7; color: #655b64;">
+                Captured from the installed Odoo 18 module: choose a row, select its plus icon, and complete the new line in place.
+            </p>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced" style="padding: 24px 12px;">
+        <div class="oe_span12" style="padding: 18px; border: 1px solid #eadfe8; border-radius: 18px; background: #fff;">
+            <h3 style="margin: 0 0 10px; color: #6d4564;">1. Select the insertion point</h3>
+            <p style="margin: 0 0 18px; line-height: 1.7; color: #655b64;">
+                A plus icon appears immediately before each standard delete icon.
+            </p>
+            <img src="screenshot_insert_action.png" alt="Plus actions beside One2many rows" style="display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #eadfe8;"/>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced" style="padding: 8px 12px 34px;">
+        <div class="oe_span12" style="padding: 18px; border: 1px solid #eadfe8; border-radius: 18px; background: #fff;">
+            <h3 style="margin: 0 0 10px; color: #6d4564;">2. Save the new line in the intended position</h3>
+            <p style="margin: 0 0 18px; line-height: 1.7; color: #655b64;">
+                The new Implementation planning line is stored directly after Requirements workshop while every existing line keeps its data.
+            </p>
+            <img src="screenshot_inserted_line.png" alt="New One2many line saved at the selected position" style="display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #eadfe8;"/>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced" style="padding: 40px 20px;">
+        <div class="oe_span12">
+            <h2 style="text-align: center; color: #5b3b54;">Simple XML configuration</h2>
+            <p style="max-width: 780px; margin: 12px auto 24px; text-align: center; font-size: 17px; line-height: 1.7; color: #655b64;">
+                Add one class to an inline-editable One2many list that already uses an integer sequence handle.
+            </p>
+            <pre style="max-width: 760px; margin: 0 auto; padding: 22px; overflow: auto; border-radius: 12px; background: #29232b; color: #f8edf5;"><code>&lt;list editable=&quot;bottom&quot; class=&quot;o_sam_one2many_position_insert&quot;&gt;
+    &lt;field name=&quot;sequence&quot; widget=&quot;handle&quot;/&gt;
+    &lt;field name=&quot;name&quot;/&gt;
+&lt;/list&gt;</code></pre>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced" style="padding: 30px; border: 1px solid #eadfe8; border-radius: 16px;">
+        <div class="oe_span12">
+            <h2 style="color: #5b3b54;">Ideal for ordered business lines</h2>
+            <p style="font-size: 17px; line-height: 1.8; color: #655b64;">
+                Use it for sales order lines, purchase lines, manufacturing components, checklist items, staged instructions, or any custom ordered One2many relation. The feature is opt-in, so existing lists remain untouched until enabled in XML.
+            </p>
+            <p style="font-size: 15px; line-height: 1.7; color: #756b74;">
+                Compatible with Odoo 18.0. Requires an inline-editable One2many list and a stored integer field rendered with the handle widget.
+            </p>
+        </div>
+    </div>
+</section>
