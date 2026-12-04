@@ -8,6 +8,7 @@ import {
     fields,
     models,
     mountView,
+    webModels,
 } from "@web/../tests/web_test_helpers";
 
 import "@sam_one2many_position_insert/js/list_renderer_position_insert";
@@ -35,12 +36,7 @@ class PositionParent extends models.Model {
 class PositionLine extends models.Model {
     _name = "sam.position.line";
 
-    name = fields.Char({
-        required: true,
-        onChange(record) {
-            record.note = record.name ? `Prepared: ${record.name}` : false;
-        },
-    });
+    name = fields.Char({ required: true });
     note = fields.Char();
     sequence = fields.Integer({ default: 10 });
     parent_id = fields.Many2one({ relation: "sam.position.parent" });
@@ -53,7 +49,15 @@ class PositionLine extends models.Model {
     ];
 }
 
-defineModels([PositionParent, PositionLine]);
+PositionLine._onChanges = {
+    name(record) {
+        record.note = record.name ? `Prepared: ${record.name}` : false;
+    },
+};
+
+const { ResUsers } = webModels;
+
+defineModels([PositionParent, PositionLine, ResUsers]);
 
 const compatibleArch = `
     <form>
@@ -152,7 +156,9 @@ test("preserves standard onchange behavior on the inserted line", async () => {
         confirm: false,
     });
 
-    expect(".o_selected_row [name='note']").toHaveText("Prepared: Onchange Product");
+    expect(".o_selected_row .o_field_widget[name='note']").toHaveText(
+        "Prepared: Onchange Product"
+    );
 });
 
 test("prevents duplicate insertion from rapid repeated clicks", async () => {
