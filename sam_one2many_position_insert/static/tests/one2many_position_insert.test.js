@@ -152,13 +152,9 @@ test("preserves standard onchange behavior on the inserted line", async () => {
     });
 
     await contains(".o_data_row:eq(1) .o_sam_one2many_position_insert").click();
-    await contains(".o_selected_row [name='name'] input").edit("Onchange Product", {
-        confirm: false,
-    });
+    await contains(".o_selected_row [name='name'] input").edit("Onchange Product");
 
-    expect(".o_selected_row .o_field_widget[name='note']").toHaveText(
-        "Prepared: Onchange Product"
-    );
+    expect(".o_data_row:eq(2) .o_data_cell[name='note']").toHaveText("Prepared: Onchange Product");
 });
 
 test("prevents duplicate insertion from rapid repeated clicks", async () => {
