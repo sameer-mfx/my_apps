@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t
+        t-name="sam_one2many_position_insert.ListRendererRecordRow"
+        t-inherit="web.ListRenderer.RecordRow"
+        t-inherit-mode="extension"
+    >
+        <xpath expr="//button[@name='delete']" position="before">
+            <button
+                t-if="this.canInsertOne2manyLineAfter(record)"
+                type="button"
+                class="fa fa-plus o_sam_one2many_position_insert d-print-none"
+                name="position_insert"
+                title="Insert line below"
+                aria-label="Insert line below"
+                tabindex="-1"
+                t-on-click.stop.prevent="(ev) => this.onInsertOne2manyLineAfter(record, ev)"
+            />
+        </xpath>
+    </t>
+</templates>
