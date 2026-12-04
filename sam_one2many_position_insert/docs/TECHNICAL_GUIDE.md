@@ -12,6 +12,14 @@ reused, so a delete control's `invisible` expression governs both actions. Its
 `o_sam_one2many_position_insert` class styles only the generated button and is
 never an XML activation marker.
 
+Odoo 19 business widgets can select a primary-inherited record-row template,
+as Sales Order Lines does. Primary templates created before this module's base
+template extension do not inherit later changes. A renderer lifecycle fallback
+therefore synchronizes the same button into those native action cells after
+mount and patch. It only acts when a real standard delete button and every
+compatibility condition are present; it does not register business widgets or
+depend on their modules.
+
 ## Insertion flow
 
 1. Recheck compatibility and guard the selected record against repeated clicks.

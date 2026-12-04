@@ -8,7 +8,7 @@ the active integer handle field is resequenced using Odoo's native relational
 list operations. No business-application dependency, inherited view, custom
 XML attribute, or module-specific list class is required.
     """,
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.1.0",
     "category": "Productivity",
     "author": "Sameer",
     "maintainer": "Sameer",
