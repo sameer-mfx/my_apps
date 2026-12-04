@@ -7,7 +7,7 @@ of adding it at the bottom and manually dragging it into position.
 
 ## Insert a line
 
-1. Open a form containing an enabled One2many list.
+1. Open a form containing a compatible ordered One2many list.
 2. Find the row that should come immediately before the new line.
 3. Select the **+** icon beside that row's delete icon.
 4. Complete the new inline row using the normal Odoo fields and onchanges.
@@ -19,8 +19,9 @@ business data and move down in the visible order.
 ## Availability
 
 The plus action follows the standard row controls. It is not shown when the
-One2many is readonly, inline editing is disabled, creation or deletion is not
-available, or the list has no valid integer handle field.
+One2many is readonly, inline editing is disabled, creation or row actions are
+not available, or the list has no valid integer handle field. Standalone list
+views and Many2many relations are unchanged.
 
 ## Standard behavior retained
 
@@ -29,6 +30,7 @@ normal controls. **Add a line** remains available for adding at the bottom.
 
 ## Administrator note
 
-The feature is deliberately opt-in. Administrators or module developers enable
-each desired list through the XML class documented in `INSTALLATION.md` and
-`TECHNICAL_GUIDE.md`.
+The feature works automatically after installation. No per-app module,
+inherited view, module-specific XML class, or custom attribute is required.
+Compatibility is determined from native Odoo renderer and relational-list
+metadata.

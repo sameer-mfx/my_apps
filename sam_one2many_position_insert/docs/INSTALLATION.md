@@ -13,24 +13,26 @@
 3. Search for **One2many Position Insert**.
 4. Select **Install**.
 
-Installing the module does not change any existing list automatically.
+After installation, compatible lists are detected automatically. No
+business-application module or view customization is required.
 
-## Enable a list
+## Compatible list architecture
 
-Add the opt-in class to the embedded list that already exposes its sequence
-field as a handle:
+A standard inline-editable One2many list with an integer handle is sufficient:
 
 ```xml
 <field name="line_ids">
-    <list editable="bottom" class="o_sam_one2many_position_insert">
+    <list editable="bottom">
         <field name="sequence" widget="handle"/>
         <field name="name"/>
     </list>
 </field>
 ```
 
-Upgrade the module that owns this view, then refresh the browser assets. A plus
-icon appears immediately before the standard delete icon on eligible rows.
+The module detects the relation type, editability, readonly state, create and
+row-action permissions, active handle field, and native relational-list APIs.
+A plus icon appears immediately before the standard delete icon only when all
+requirements are satisfied.
 
 ## Validation checklist
 
@@ -44,5 +46,5 @@ icon appears immediately before the standard delete icon on eligible rows.
 
 Back up the database, replace the source, upgrade **One2many Position Insert**,
 and refresh browser assets. If the plus icon is missing, verify that the list is
-inline editable, the relation is One2many, create and delete are allowed, and a
-stored integer handle field is present.
+inline editable, the relation is One2many, create and row actions are allowed,
+the field is writable, and a stored integer handle field is active.

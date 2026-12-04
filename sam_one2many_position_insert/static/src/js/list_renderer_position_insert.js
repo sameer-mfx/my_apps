@@ -3,21 +3,16 @@
 import { patch } from "@web/core/utils/patch";
 import { ListRenderer } from "@web/views/list/list_renderer";
 
-const POSITION_INSERT_CLASS = "o_sam_one2many_position_insert";
-
 patch(ListRenderer.prototype, {
     /**
-     * Return the handle field when the embedded list opts in with the
-     * schema-safe ``o_sam_one2many_position_insert`` XML class.
+     * Return the handle that Odoo selected for the currently rendered list.
+     * Compatibility is derived entirely from native renderer metadata; view
+     * authors do not need to add a module-specific marker.
      *
      * @returns {string | null}
      */
     getPositionInsertField() {
-        const classNames =
-            this.props.archInfo.xmlDoc?.getAttribute("class")?.trim().split(/\s+/) || [];
-        return classNames.includes(POSITION_INSERT_CLASS)
-            ? this.props.list.handleField || null
-            : null;
+        return this.props.list.handleField || null;
     },
 
     /**
@@ -60,9 +55,11 @@ patch(ListRenderer.prototype, {
         }
 
         const button = ev.currentTarget;
-        if (button.dataset.clicked) {
+        const pendingRecords = (this._samPositionInsertPendingRecords ||= new Set());
+        if (button.dataset.clicked || pendingRecords.has(record.id)) {
             return;
         }
+        pendingRecords.add(record.id);
         button.dataset.clicked = "1";
         button.disabled = true;
 
@@ -80,7 +77,7 @@ patch(ListRenderer.prototype, {
             }
 
             const targetRecord = list.records.find((candidate) => candidate.id === record.id);
-            if (!targetRecord) {
+            if (!targetRecord || !this.canInsertOne2manyLineAfter(targetRecord)) {
                 return;
             }
 
@@ -91,9 +88,11 @@ patch(ListRenderer.prototype, {
             });
 
             if (list.records.some((candidate) => candidate.id === targetRecord.id)) {
-                await list.resequence(newRecord.id, targetRecord.id);
+                this.resequencePromise = list.resequence(newRecord.id, targetRecord.id);
+                await this.resequencePromise;
             }
         } finally {
+            pendingRecords.delete(record.id);
             delete button.dataset.clicked;
             button.disabled = false;
         }

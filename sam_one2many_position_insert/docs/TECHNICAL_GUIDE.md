@@ -8,15 +8,20 @@ or the standard delete action.
 
 The plus action is rendered inside the same action cell and immediately before
 the standard delete button. The standard per-record `hasDeleteButton` result is
-reused, so a delete control's `invisible` expression governs both actions.
+reused, so a delete control's `invisible` expression governs both actions. Its
+`o_sam_one2many_position_insert` class styles only the generated button and is
+never an XML activation marker.
 
 ## Insertion flow
 
-1. Flush pending changes from the currently edited line.
-2. Ask the embedded relational list to create a normal virtual row at the
+1. Recheck compatibility and guard the selected record against repeated clicks.
+2. Flush pending changes and ask Odoo to leave the currently edited row without
+   abandoning invalid values.
+3. Resolve the selected record again from the currently rendered list.
+4. Ask the embedded relational list to create a normal virtual row at the
    bottom using `addNewRecord`.
-3. Ask the same list to `resequence` that virtual row after the selected row.
-4. Let the standard parent onchange and One2many command flow persist the
+5. Ask the same list to `resequence` that virtual row after the selected row.
+6. Let the standard parent onchange and One2many command flow persist the
    result when the parent form is saved.
 
 Both methods are standard Odoo 19 relational-list operations and accept virtual
@@ -27,12 +32,13 @@ works with an unsaved parent form.
 
 The plus action requires all of the following:
 
-- `o_sam_one2many_position_insert` is present in the embedded `<list>` class;
 - the renderer is displaying a One2many field (not a Many2many field);
 - inline editing is enabled;
 - the One2many field is not readonly;
 - create access is available;
 - the configured field is the list's active integer handle field;
+- native record creation and resequencing operations are available;
+- the selected record belongs to the currently rendered relational list;
 - the standard delete action is visible for the row.
 
 If any condition is false, the module leaves the standard row unchanged.
@@ -62,4 +68,7 @@ Frontend tests cover:
 - missing create access;
 - missing handle configuration;
 - Many2many exclusion;
-- lists that do not opt in.
+- automatic activation without custom XML;
+- non-inline and standalone list exclusion;
+- required-field validation and onchange retention;
+- saved order persistence and rapid-click protection.
