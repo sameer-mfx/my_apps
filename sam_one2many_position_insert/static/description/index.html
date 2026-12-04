@@ -25,8 +25,8 @@
             <p style="line-height: 1.7; color: #655b64;">Uses Odoo's normal One2many create, onchange, virtual-record, and resequence operations.</p>
         </div>
         <div style="flex: 1 1 280px; padding: 26px; border: 1px solid #eadfe8; border-radius: 16px;">
-            <h3 style="color: #6d4564;">XML opt-in</h3>
-            <p style="line-height: 1.7; color: #655b64;">Enable per list with <code>class="o_sam_one2many_position_insert"</code>. No per-field JavaScript is needed.</p>
+            <h3 style="color: #6d4564;">Automatic compatibility</h3>
+            <p style="line-height: 1.7; color: #655b64;">Install once. Compatible ordered One2many lists are detected without per-app modules or inherited views.</p>
         </div>
     </div>
 
@@ -38,7 +38,7 @@
                 <li>Follows standard create and delete access restrictions.</li>
                 <li>Supports saved and unsaved parent records.</li>
                 <li>Preserves standard editing, deletion, sorting, and saving.</li>
-                <li>Leaves every list without the opt-in class unchanged.</li>
+                <li>Leaves readonly, non-editable, unordered, and Many2many lists unchanged.</li>
             </ul>
         </div>
     </div>
@@ -74,11 +74,11 @@
 
     <div class="oe_row oe_spaced" style="padding: 40px 20px;">
         <div class="oe_span12">
-            <h2 style="text-align: center; color: #5b3b54;">Simple XML configuration</h2>
+            <h2 style="text-align: center; color: #5b3b54;">Works with standard ordered lists</h2>
             <p style="max-width: 780px; margin: 12px auto 24px; text-align: center; font-size: 17px; line-height: 1.7; color: #655b64;">
-                Add one class to an inline-editable One2many list that already uses an integer sequence handle.
+                No module-specific XML is needed. The feature automatically recognizes an inline-editable One2many list with an integer sequence handle.
             </p>
-            <pre style="max-width: 760px; margin: 0 auto; padding: 22px; overflow: auto; border-radius: 12px; background: #29232b; color: #f8edf5;"><code>&lt;list editable=&quot;bottom&quot; class=&quot;o_sam_one2many_position_insert&quot;&gt;
+            <pre style="max-width: 760px; margin: 0 auto; padding: 22px; overflow: auto; border-radius: 12px; background: #29232b; color: #f8edf5;"><code>&lt;list editable=&quot;bottom&quot;&gt;
     &lt;field name=&quot;sequence&quot; widget=&quot;handle&quot;/&gt;
     &lt;field name=&quot;name&quot;/&gt;
 &lt;/list&gt;</code></pre>
@@ -89,7 +89,7 @@
         <div class="oe_span12">
             <h2 style="color: #5b3b54;">Ideal for ordered business lines</h2>
             <p style="font-size: 17px; line-height: 1.8; color: #655b64;">
-                Use it for sales order lines, purchase lines, manufacturing components, checklist items, staged instructions, or any custom ordered One2many relation. The feature is opt-in, so existing lists remain untouched until enabled in XML.
+                Use it for compatible sales order lines, purchase lines, manufacturing components, checklist items, staged instructions, or any custom ordered One2many relation. Install one universal module and let it detect eligible lists automatically.
             </p>
             <p style="font-size: 15px; line-height: 1.7; color: #756b74;">
                 Compatible with Odoo 18.0. Requires an inline-editable One2many list and a stored integer field rendered with the handle widget.

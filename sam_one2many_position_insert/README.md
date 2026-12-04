@@ -1,13 +1,15 @@
 # One2many Position Insert for Odoo 18
 
-`sam_one2many_position_insert` adds an opt-in **+** action immediately before the
-standard delete icon in editable One2many list views. Clicking the action
-creates a normal One2many record below the selected row and resequences the
-configured ordering field with Odoo's native relational list operations.
+`sam_one2many_position_insert` automatically adds a **+** action immediately
+before the standard delete icon in compatible editable One2many list views.
+Clicking the action creates a normal One2many record below the selected row and
+resequences the active ordering field with Odoo's native relational-list
+operations.
 
 ## Features
 
-- Explicitly enabled per embedded list through XML.
+- Works automatically on compatible One2many lists after installation.
+- Requires no per-app module, inherited view, or custom XML class.
 - Inserts below saved or unsaved One2many rows.
 - Supports saved and unsaved parent forms.
 - Uses the standard One2many create, onchange, command, and resequence flow.
@@ -15,7 +17,7 @@ configured ordering field with Odoo's native relational list operations.
 - Follows the standard delete action's availability.
 - Automatically hides for readonly fields, non-editable lists, missing create
   access, disabled delete access, and invalid sequence configuration.
-- Does not affect lists that do not opt in.
+- Leaves incompatible, readonly, non-editable, and Many2many lists unchanged.
 
 ## Requirements
 
@@ -26,44 +28,29 @@ configured ordering field with Odoo's native relational list operations.
 Persistent positional ordering requires a sequence field on the child model.
 The module does not alter arbitrary business-model schemas at runtime.
 
-## XML configuration
+## Automatic compatibility
 
-Add the schema-safe opt-in class to the embedded list. The module automatically
-uses that list's active handle field:
+No module-specific XML is required. The module detects the standard Odoo handle
+field in an inline-editable One2many list:
 
 ```xml
 <field name="line_ids">
-    <list editable="bottom" class="o_sam_one2many_position_insert">
+    <list editable="bottom">
         <field name="sequence" widget="handle"/>
         <field name="name"/>
     </list>
 </field>
 ```
 
-Using the standard `class` attribute keeps the view valid against Odoo 18's
-server-side list-view schema. The existing handle declaration documents the
-ordering field and no custom XML attribute is required.
+The existing handle declaration identifies the ordering field. If a business
+view already has this structure, installing the module is enough.
 
 ## Sales Order example
 
-Sales Order Lines already provide a `sequence` handle field. Enable the action
-from a small view inheritance in a Sales customization module:
-
-```xml
-<record id="sale_order_form_position_insert" model="ir.ui.view">
-    <field name="name">sale.order.form.position.insert</field>
-    <field name="model">sale.order</field>
-    <field name="inherit_id" ref="sale.view_order_form"/>
-    <field name="arch" type="xml">
-        <xpath expr="//field[@name='order_line']/list" position="attributes">
-            <attribute name="class" add="o_sam_one2many_position_insert" separator=" "/>
-        </xpath>
-    </field>
-</record>
-```
-
-That customization depends on `sam_one2many_position_insert` and the relevant
-Sales modules. No custom JavaScript is required.
+Odoo 18 Sales Order Lines already use an inline-editable One2many list with the
+integer `sequence` field rendered as a handle. The plus action therefore
+appears automatically after installing this module. No Sales-specific
+dependency or view inheritance is needed.
 
 ## Models without an ordering field
 
@@ -74,16 +61,15 @@ sequence = fields.Integer(default=10, index=True)
 _order = "sequence, id"
 ```
 
-Render it with `widget="handle"`, then add the opt-in class to the embedded
-list. This schema change is necessary for the selected position to survive a
-reload.
+Render it with `widget="handle"` in an inline-editable embedded list. This
+schema change is necessary for the selected position to survive a reload.
 
 ## Supported scope
 
-The action is intentionally limited to inline-editable One2many lists with a
-valid handle field. It is not displayed in standalone list views, Many2many
-fields, readonly forms, non-inline One2many lists, or lists without persistent
-ordering.
+The action is automatically limited to inline-editable One2many lists with a
+valid integer handle field and standard create/delete row actions. It is not
+displayed in standalone list views, Many2many fields, readonly forms,
+non-inline One2many lists, or lists without persistent ordering.
 
 ## License
 

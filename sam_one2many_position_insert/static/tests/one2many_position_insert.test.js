@@ -53,7 +53,7 @@ const enabledArch = `
     <form>
         <field name="name"/>
         <field name="line_ids">
-            <list editable="bottom" class="o_sam_one2many_position_insert">
+            <list editable="bottom">
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
             </list>
@@ -116,7 +116,7 @@ test("hides the insert action when inline editing is disabled", async () => {
         arch: `
             <form>
                 <field name="line_ids">
-                    <list class="o_sam_one2many_position_insert">
+                    <list>
                         <field name="sequence" widget="handle"/>
                         <field name="name"/>
                     </list>
@@ -137,7 +137,7 @@ test("hides the insert action when the One2many is readonly", async () => {
         arch: `
             <form>
                 <field name="line_ids" readonly="1">
-                    <list editable="bottom" class="o_sam_one2many_position_insert">
+                    <list editable="bottom">
                         <field name="sequence" widget="handle"/>
                         <field name="name"/>
                     </list>
@@ -161,7 +161,6 @@ test("follows disabled delete access", async () => {
                     <list
                         editable="bottom"
                         delete="0"
-                        class="o_sam_one2many_position_insert"
                     >
                         <field name="sequence" widget="handle"/>
                         <field name="name"/>
@@ -175,7 +174,7 @@ test("follows disabled delete access", async () => {
     expect("button[name='delete']").toHaveCount(0);
 });
 
-test("requires create access and an explicit opt-in class", async () => {
+test("requires create access", async () => {
     await mountView({
         type: "form",
         resModel: "sam.position.parent",
@@ -183,7 +182,7 @@ test("requires create access and an explicit opt-in class", async () => {
         arch: `
             <form>
                 <field name="line_ids">
-                    <list editable="bottom" create="0" class="o_sam_one2many_position_insert">
+                    <list editable="bottom" create="0">
                         <field name="sequence" widget="handle"/>
                         <field name="name"/>
                     </list>
@@ -196,7 +195,7 @@ test("requires create access and an explicit opt-in class", async () => {
     expect("button[name='delete']").toHaveCount(4);
 });
 
-test("does not affect One2many lists without the opt-in class", async () => {
+test("automatically activates on compatible One2many lists", async () => {
     await mountView({
         type: "form",
         resModel: "sam.position.parent",
@@ -213,7 +212,7 @@ test("does not affect One2many lists without the opt-in class", async () => {
         `,
     });
 
-    expect(".o_sam_one2many_position_insert").toHaveCount(0);
+    expect(".o_sam_one2many_position_insert").toHaveCount(4);
     expect("button[name='delete']").toHaveCount(4);
 });
 
@@ -225,7 +224,7 @@ test("requires a valid handle field", async () => {
         arch: `
             <form>
                 <field name="line_ids">
-                    <list editable="bottom" class="o_sam_one2many_position_insert">
+                    <list editable="bottom">
                         <field name="sequence"/>
                         <field name="name"/>
                     </list>
@@ -246,7 +245,7 @@ test("does not activate on Many2many fields", async () => {
         arch: `
             <form>
                 <field name="tag_ids">
-                    <list editable="bottom" class="o_sam_one2many_position_insert">
+                    <list editable="bottom">
                         <field name="sequence" widget="handle"/>
                         <field name="name"/>
                     </list>

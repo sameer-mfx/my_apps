@@ -3,21 +3,15 @@
 import { patch } from "@web/core/utils/patch";
 import { ListRenderer } from "@web/views/list/list_renderer";
 
-const POSITION_INSERT_CLASS = "o_sam_one2many_position_insert";
-
 patch(ListRenderer.prototype, {
     /**
-     * Return the handle field when the embedded list opts in with the
-     * schema-safe ``o_sam_one2many_position_insert`` XML class.
+     * Return the active handle field. Compatible inline-editable One2many
+     * lists are detected automatically, so business views need no custom XML.
      *
      * @returns {string | null}
      */
     getPositionInsertField() {
-        const classNames =
-            this.props.archInfo.xmlDoc?.getAttribute("class")?.trim().split(/\s+/) || [];
-        return classNames.includes(POSITION_INSERT_CLASS)
-            ? this.props.list.handleField || null
-            : null;
+        return this.props.list.handleField || null;
     },
 
     /**

@@ -11,6 +11,10 @@ the standard delete button. It is only rendered when Odoo's One2many delete
 action is available, so readonly and access-related behavior remains aligned
 with the standard row controls.
 
+Compatibility is discovered from the renderer and relational-list metadata.
+The module does not require business-app dependencies, per-model registrations,
+or a marker class in each embedded list.
+
 ## Insertion flow
 
 1. Flush pending changes from the currently edited line.
@@ -28,7 +32,6 @@ works with an unsaved parent form.
 
 The plus action requires all of the following:
 
-- `o_sam_one2many_position_insert` is present in the embedded `<list>` class;
 - the renderer is displaying a One2many field (not a Many2many field);
 - inline editing is enabled;
 - the One2many field is not readonly;
@@ -63,4 +66,4 @@ Frontend tests cover:
 - missing create access;
 - missing handle configuration;
 - Many2many exclusion;
-- lists that do not opt in.
+- automatic activation on a compatible unmodified One2many list.

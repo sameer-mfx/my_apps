@@ -7,7 +7,7 @@ of adding it at the bottom and manually dragging it into position.
 
 ## Insert a line
 
-1. Open a form containing an enabled One2many list.
+1. Open a form containing a compatible editable One2many list.
 2. Find the row that should come immediately before the new line.
 3. Select the **+** icon beside that row's delete icon.
 4. Complete the new inline row using the normal Odoo fields and onchanges.
@@ -29,6 +29,6 @@ normal controls. **Add a line** remains available for adding at the bottom.
 
 ## Administrator note
 
-The feature is deliberately opt-in. Administrators or module developers enable
-each desired list through the XML class documented in `INSTALLATION.md` and
-`TECHNICAL_GUIDE.md`.
+The feature is automatic. No module-specific XML class is required. A custom
+list only needs the standard Odoo structure documented in `INSTALLATION.md`:
+an inline-editable One2many with a stored integer handle field.
