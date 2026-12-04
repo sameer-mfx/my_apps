@@ -55,9 +55,9 @@ PositionLine._onChanges = {
     },
 };
 
-const { ResUsers } = webModels;
+const { ResCompany, ResPartner, ResUsers } = webModels;
 
-defineModels([PositionParent, PositionLine, ResUsers]);
+defineModels([PositionParent, PositionLine, ResCompany, ResPartner, ResUsers]);
 
 const compatibleArch = `
     <form>
