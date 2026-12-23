@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Leave Encashment Employer Expense Account -->
+        <record id="account_leave_encashment_employer_expense" model="account.account">
+            <field name="code">211301</field>
+            <field name="name">Leave Encashment Employer Expense</field>
+            <field name="account_type">expense</field>
+        </record>
+
+        <!-- Leave Encashment Employee Payable Account -->
+        <record id="account_leave_encashment_employee_payable" model="account.account">
+            <field name="code">300013</field>
+            <field name="name">Leave Encashment Employee Payable</field>
+            <field name="account_type">liability_current</field>
+            <field name="reconcile" eval="True"/>
+        </record>
+
+        <!-- Leave Encashment Journal -->
+        <record id="journal_leave_encashment" model="account.journal">
+            <field name="name">Leave Encashment</field>
+            <field name="code">LENC</field>
+            <field name="type">general</field>
+        </record>
+
+    </data>
+</odoo>

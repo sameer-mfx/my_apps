@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Main menu under Time Off app -->
+    <menuitem id="menu_leave_encashment_root"
+              name="Leave Encashment"
+              parent="hr_holidays.menu_hr_holidays_root"
+              sequence="30"/>
+
+    <!-- My Requests -->
+    <menuitem id="menu_leave_encashment_my"
+              name="My Requests"
+              parent="menu_leave_encashment_root"
+              action="action_hr_leave_encashment"
+              sequence="10"/>
+
+    <!-- Manager menu: All Encashments -->
+    <menuitem id="menu_leave_encashment_all"
+              name="All Requests"
+              parent="menu_leave_encashment_root"
+              action="action_hr_leave_encashment_all"
+              groups="group_leave_encashment_manager"
+              sequence="20"/>
+
+    <!-- Manager menu: Pending Approvals -->
+    <menuitem id="menu_leave_encashment_pending"
+              name="Pending Approvals"
+              parent="menu_leave_encashment_root"
+              action="action_hr_leave_encashment_pending"
+              groups="group_leave_encashment_manager"
+              sequence="30"/>
+
+</odoo>
