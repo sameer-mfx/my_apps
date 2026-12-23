@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Encashment Officer: Can create and submit encashment requests -->
+    <record id="group_leave_encashment_officer" model="res.groups">
+        <field name="name">Leave Encashment Officer</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+        <field name="implied_ids" eval="[(4, ref('hr_holidays.group_hr_holidays_user'))]"/>
+    </record>
+
+    <!-- Encashment Manager: Can approve/reject encashment requests -->
+    <record id="group_leave_encashment_manager" model="res.groups">
+        <field name="name">Leave Encashment Manager</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+        <field name="implied_ids" eval="[(4, ref('group_leave_encashment_officer'))]"/>
+    </record>
+
+    <!-- Record Rules -->
+
+    <!-- Officers can see their own department's encashments -->
+    <record id="rule_leave_encashment_officer" model="ir.rule">
+        <field name="name">Leave Encashment: Officer sees own department</field>
+        <field name="model_id" ref="model_hr_leave_encashment"/>
+        <field name="domain_force">['|', ('employee_id.user_id', '=', user.id), ('employee_id.parent_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_leave_encashment_officer'))]"/>
+    </record>
+
+    <!-- Managers can see all encashments -->
+    <record id="rule_leave_encashment_manager" model="ir.rule">
+        <field name="name">Leave Encashment: Manager sees all</field>
+        <field name="model_id" ref="model_hr_leave_encashment"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_leave_encashment_manager'))]"/>
+    </record>
+
+</odoo>
