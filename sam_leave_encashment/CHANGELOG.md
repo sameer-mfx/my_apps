@@ -11,7 +11,7 @@ Version format: `{odoo_version}.{major}.{minor}.{patch}` (e.g., 18.0.1.1.0)
 
 ### Added
 - Employee self-service leave encashment requests
-- 4-state approval flow: Draft → Submitted → Approved → Rejected
+- 4-state approval flow: Draft → Submitted → Approved / Rejected
 - Automatic per-day rate calculation from employee contract wage and work schedule
 - Draft journal entry creation on approval (for accountant review before posting)
 - Configurable default journal and accounts via Settings → Employees
@@ -25,7 +25,7 @@ Version format: `{odoo_version}.{major}.{minor}.{patch}` (e.g., 18.0.1.1.0)
 - Reset to Draft action for submitted/rejected requests
 - Smart button to view linked journal entry from approved requests
 - 14 unit tests covering core functionality and approval workflow
-- Full App Store listing with 6 screenshots, banner, and index.html
+- Full App Store listing with 6 screenshots, banner, and detailed documentation
 - OPL-1 license
 
 ### Dependencies

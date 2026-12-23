@@ -3,23 +3,17 @@
     'version': '18.0.1.1.0',
     'summary': 'Convert unused leave days into monetary compensation',
     'description': """
-Leave Encashment for Odoo 18
-=============================
-Convert unused leave days into monetary compensation with a
-complete approval process and accounting integration.
+Leave Encashment gives employees and HR teams a controlled way to convert
+eligible unused leave into monetary compensation. It calculates the amount
+from the running contract and work schedule, validates the balance at
+submission and approval, notifies the employee's manager, deducts approved
+days, and creates a balanced draft journal entry for accountant review.
 
-Key Features:
-- Employee self-service encashment requests
-- Manager approval with activity notifications
-- Automatic per-day rate calculation from employee contracts
-- Draft journal entry creation on approval for accountant review
-- Configurable default accounts via Settings
-- Leave balance validation and automatic allocation deduction
-- Role-based access: Officer (own + direct reports) and Manager (all)
+Officer and Manager access groups keep self-service, direct-report access, and
+organization-wide approval responsibilities separate.
 """,
-    'author': 'Macrofix',
-    'website': 'https://macrofix.com',
-    'support': 'support@macrofix.com',
+    'author': 'Sameer',
+    'maintainer': 'Sameer',
     'category': 'Human Resources/Time Off',
     'depends': [
         'hr_holidays',
@@ -46,7 +40,7 @@ Key Features:
         'static/description/screenshot_menu.png',
     ],
     'demo': [],
-    'price': 39.99,
+    'price': 29.99,
     'currency': 'USD',
     'installable': True,
     'application': True,

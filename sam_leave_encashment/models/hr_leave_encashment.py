@@ -174,7 +174,7 @@ class HrLeaveEncashment(models.Model):
     def _default_journal_id(self):
         """Get default journal from settings."""
         param = self.env['ir.config_parameter'].sudo().get_param(
-            'mfx_leave_encashment.default_journal_id'
+            'sam_leave_encashment.default_journal_id'
         )
         if param:
             journal = self.env['account.journal'].browse(int(param)).exists()
@@ -186,7 +186,7 @@ class HrLeaveEncashment(models.Model):
     def _default_debit_account_id(self):
         """Get default employer expense account from settings."""
         param = self.env['ir.config_parameter'].sudo().get_param(
-            'mfx_leave_encashment.default_debit_account_id'
+            'sam_leave_encashment.default_debit_account_id'
         )
         if param:
             account = self.env['account.account'].browse(int(param)).exists()
@@ -198,7 +198,7 @@ class HrLeaveEncashment(models.Model):
     def _default_credit_account_id(self):
         """Get default employee payable account from settings."""
         param = self.env['ir.config_parameter'].sudo().get_param(
-            'mfx_leave_encashment.default_credit_account_id'
+            'sam_leave_encashment.default_credit_account_id'
         )
         if param:
             account = self.env['account.account'].browse(int(param)).exists()
