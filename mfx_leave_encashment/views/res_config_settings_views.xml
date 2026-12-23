@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_inherit" model="ir.ui.view">
+        <field name="name">res.config.settings.form.inherit.leave.encashment</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='hr']" position="inside">
+                <block title="Leave Encashment Defaults"
+                       help="Set default accounting fields for new leave encashment requests. These defaults auto-fill the journal and account fields on each new request.">
+                    <setting>
+                        <label for="leave_encashment_journal_id"/>
+                        <div class="text-muted">
+                            Journal used for recording leave encashment entries.
+                        </div>
+                        <field name="leave_encashment_journal_id"/>
+                    </setting>
+                    <setting>
+                        <label for="leave_encashment_debit_account_id"/>
+                        <div class="text-muted">
+                            Employer expense account debited when encashment is approved (e.g. 211301 - Leave Encashment Employer Expense).
+                        </div>
+                        <field name="leave_encashment_debit_account_id"/>
+                    </setting>
+                    <setting>
+                        <label for="leave_encashment_credit_account_id"/>
+                        <div class="text-muted">
+                            Employee payable account credited when encashment is approved (e.g. 300013 - Leave Encashment Employee Payable).
+                        </div>
+                        <field name="leave_encashment_credit_account_id"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

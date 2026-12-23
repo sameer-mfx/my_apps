@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_leave_encashment_officer,leave.encashment.officer,model_hr_leave_encashment,group_leave_encashment_officer,1,1,1,0
+access_leave_encashment_manager,leave.encashment.manager,model_hr_leave_encashment,group_leave_encashment_manager,1,1,1,1
