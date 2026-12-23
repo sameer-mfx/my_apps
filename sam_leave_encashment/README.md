@@ -2,13 +2,13 @@
 
 Convert unused leave days into monetary compensation — fully integrated with Odoo 19 Time Off, Employee Versions, and Accounting.
 
-**Technical Name:** `mfx_leave_encashment`
+**Technical Name:** `sam_leave_encashment`
 **Version:** 19.0.1.0.0
 **License:** OPL-1
-**Author:** [Macrofix](https://macrofix.com)
+**Author:** Sameer
 **Category:** Human Resources / Time Off
 **Compatibility:** Odoo 19 (Community & Enterprise)
-**Price:** $39.99 USD
+**Price:** $29.99 USD
 
 ---
 
@@ -74,7 +74,7 @@ Convert unused leave days into monetary compensation — fully integrated with O
 
 ## Installation
 
-1. Place the `mfx_leave_encashment` folder in your Odoo addons path
+1. Place the `sam_leave_encashment` folder in your Odoo addons path
 2. Update the Apps list in Odoo
 3. Search for **"Leave Encashment"** and install
 
@@ -112,12 +112,16 @@ Employees must have an active Employee Version with a wage set. The per-day rate
 ## Module Structure
 
 ```
-mfx_leave_encashment/
+sam_leave_encashment/
 ├── __init__.py
 ├── __manifest__.py
 ├── LICENSE
 ├── README.md
 ├── CHANGELOG.md
+├── docs/
+│   ├── INSTALLATION.md
+│   ├── USER_GUIDE.md
+│   └── TECHNICAL_GUIDE.md
 ├── models/
 │   ├── __init__.py
 │   ├── hr_leave_encashment.py      # Main model
@@ -165,9 +169,8 @@ mfx_leave_encashment/
 
 ---
 
-## Support
+## Documentation
 
-For installation help, bug reports, or custom feature requests:
-
-- **Email:** support@macrofix.com
-- **Website:** https://macrofix.com
+- `docs/INSTALLATION.md` explains installation, setup, upgrades, and removal.
+- `docs/USER_GUIDE.md` covers employee and manager workflows.
+- `docs/TECHNICAL_GUIDE.md` documents the architecture and extension points.

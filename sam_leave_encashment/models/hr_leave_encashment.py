@@ -176,7 +176,7 @@ class HrLeaveEncashment(models.Model):
     def _default_journal_id(self):
         """Get default journal from settings."""
         param = self.env['ir.config_parameter'].sudo().get_param(
-            'mfx_leave_encashment.default_journal_id'
+            'sam_leave_encashment.default_journal_id'
         )
         if param:
             journal = self.env['account.journal'].sudo().browse(int(param)).exists()
@@ -188,7 +188,7 @@ class HrLeaveEncashment(models.Model):
     def _default_debit_account_id(self):
         """Get default employer expense account from settings."""
         param = self.env['ir.config_parameter'].sudo().get_param(
-            'mfx_leave_encashment.default_debit_account_id'
+            'sam_leave_encashment.default_debit_account_id'
         )
         if param:
             account = self.env['account.account'].sudo().browse(int(param)).exists()
@@ -200,7 +200,7 @@ class HrLeaveEncashment(models.Model):
     def _default_credit_account_id(self):
         """Get default employee payable account from settings."""
         param = self.env['ir.config_parameter'].sudo().get_param(
-            'mfx_leave_encashment.default_credit_account_id'
+            'sam_leave_encashment.default_credit_account_id'
         )
         if param:
             account = self.env['account.account'].sudo().browse(int(param)).exists()
@@ -369,7 +369,7 @@ class HrLeaveEncashment(models.Model):
     def action_approve(self):
         self.ensure_one()
         if not self.env.user.has_group(
-            'mfx_leave_encashment.group_leave_encashment_manager'
+            'sam_leave_encashment.group_leave_encashment_manager'
         ):
             raise UserError(
                 _("Only Leave Encashment Managers can approve requests.")
@@ -420,7 +420,7 @@ class HrLeaveEncashment(models.Model):
     def action_reject(self):
         self.ensure_one()
         if not self.env.user.has_group(
-            'mfx_leave_encashment.group_leave_encashment_manager'
+            'sam_leave_encashment.group_leave_encashment_manager'
         ):
             raise UserError(
                 _("Only Leave Encashment Managers can reject requests.")

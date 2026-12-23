@@ -11,6 +11,10 @@ adapted for Odoo (`ODOO_VERSION.MAJOR.MINOR.PATCH`).
 ## [19.0.1.0.0] - 2026-02-25
 
 ### Added
+- Marketplace package published as `sam_leave_encashment`
+- Author and marketplace presentation aligned under Sameer
+- Customer-focused banner and annotated Odoo 19 screenshots
+- Installation, user, and technical documentation
 - Initial release for Odoo 19
 - `hr.leave.encashment` model with full workflow (Draft → Submitted → Approved / Rejected)
 - "Allow Encashment" toggle on leave types (`hr.leave.type` inheritance)
