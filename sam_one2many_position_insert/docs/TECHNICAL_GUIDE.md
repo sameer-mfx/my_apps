@@ -2,71 +2,78 @@
 
 ## Architecture
 
-The module patches the Odoo 17 `ListRenderer` and extends its existing record
-row template. It does not replace the renderer, the One2many field component,
-or the standard delete action.
+The module patches the Odoo 17 `ListRenderer` and extends
+`web.ListRenderer.RecordRow`. It does not replace the renderer, the One2many
+field component, the relational model, or the standard delete action.
 
-The plus action is rendered inside the same action cell and immediately before
-the standard delete button. It is enabled only when Odoo's native One2many
-delete action is enabled, so the insert and delete controls share the same
-readonly and access conditions.
+The plus button is inserted immediately before the normal delete button. Its
+`o_sam_one2many_position_insert` class is used only for button styling and DOM
+selection; it is never required in a list architecture.
 
-## Insertion flow
+## Odoo 17 APIs used
 
-1. Flush pending changes from the currently edited line.
-2. Ensure the integer handle field is the active positional order when the
-   embedded tree has not declared an explicit order.
-3. Ask the embedded relational list to create a normal virtual row at the
-   bottom using `addNewRecord`.
-4. Ask the same list to `resequence` that virtual row after the selected row.
-5. Let the standard parent onchange and One2many command flow persist the
-   result when the parent form is saved.
+For embedded x2many trees, Odoo 17 uses `StaticList`. The renderer provides its
+own active column metadata, while the list derives `handleField` from the
+standard handle-widget metadata and provides `addNewRecord`, `leaveEditMode`,
+`sortBy`, `canResequence`, and `resequence`. The module requires the renderer's
+single active `widget="handle"` column to match the list's `handleField`. This
+renderer-level check prevents handle metadata from leaking when the same
+One2many field is displayed more than once. The renderer also exposes the
+active relation type, inline-editable state, readonly state, create permission,
+and standard row actions.
 
-Both methods are standard Odoo 17 relational-list operations and accept virtual
-record identifiers. No child record is created early on the server, so the flow
-works with an unsaved parent form.
+The module checks these native values at render time and does not maintain a
+business-model registry.
 
-## Visibility contract
+## Automatic visibility contract
 
 The plus action requires all of the following:
 
-- `o_sam_one2many_position_insert` is present in the embedded `<tree>` class;
-- the renderer is displaying a One2many field (not a Many2many field);
-- inline editing is enabled;
-- the One2many field is not readonly;
-- create access is available;
-- delete access is available;
-- the configured field is the tree's active integer handle field.
+- the renderer belongs to an x2many field whose action type is `one2many`;
+- inline editing is enabled and the field is not readonly;
+- create access and the standard delete/unlink row action are available;
+- `handleField` is active and references an integer field;
+- `addNewRecord` and `resequence` are available on the relational list;
+- the selected record belongs to the currently rendered list.
 
-If any condition is false, the module leaves the standard row unchanged.
+This naturally excludes readonly fields, non-inline trees, Many2many fields,
+standalone list views, disabled create/delete actions, and trees without a
+valid integer handle.
 
-## Sequence behavior
+## Insertion flow
 
-Odoo's resequence operation recalculates the handle values required to maintain
-the visible order. Existing business fields are not copied or rewritten. Only
-the configured ordering field can change on affected rows.
+1. Recheck eligibility when the user selects the icon.
+2. Mark and disable the button to block repeated clicks.
+3. Flush pending local changes from any edited line.
+4. Leave edit mode without abandoning an invalid required row.
+5. Re-resolve the selected record in the current list.
+6. If needed, activate the handle field as the list's positional order.
+7. Create a normal virtual row at the bottom in edit mode with
+   `addNewRecord`.
+8. Move that virtual row directly after the selected row with `resequence`.
+9. Re-enable the button in a `finally` block.
 
-## Paging and sorting
+No child record is created directly on the server. Defaults, onchanges,
+validation, and parent One2many commands continue through Odoo's normal flow.
 
-Use the handle field as the primary order. When no order is active, the module
-selects the handle field before inserting; an explicit `default_order` may
-also be used. Arbitrary user sorting by another column is switched back to the
-handle order before the positional insertion is applied.
+## Sequence and sorting behavior
+
+Odoo's resequence operation changes only the integer ordering values needed to
+persist the visible order. Existing business fields are not copied or
+rewritten. If another sort is active, the module switches back to the handle
+field before applying positional insertion.
+
+## Standard Sales Order Lines
+
+The Odoo 17 Sales Order form uses an inline-editable `order_line` One2many with
+an integer `sequence` handle and standard create/delete actions. It is detected
+automatically when Sales is present. This module keeps `web` as its only
+dependency and does not inherit or alter the Sales view.
 
 ## Automated coverage
 
-Odoo 17 QUnit tests cover:
-
-- insertion after the selected saved row;
-- unsaved parent and virtual child records;
-- disabled delete access;
-- readonly fields;
-- missing create access;
-- missing handle configuration;
-- repeated renderings of the same One2many field with different tree options;
-- Many2many exclusion;
-- trees that do not opt in.
-
-The sellable build was additionally exercised in a live Odoo 17 browser with
-saved and unsaved parents, save/reload verification, repeated field renderings,
-and the readonly/create/delete/no-handle safeguards.
+Odoo 17 frontend tests cover saved insertion, saved order, unsaved parents,
+virtual rows, non-inline and readonly states, disabled create/delete actions,
+automatic activation, missing handles, Many2many and standalone rejection,
+required-field validation, repeated clicks, consecutive insertion, and
+per-renderer handle isolation.

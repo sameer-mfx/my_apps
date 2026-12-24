@@ -3,25 +3,21 @@
 import { patch } from "@web/core/utils/patch";
 import { ListRenderer } from "@web/views/list/list_renderer";
 
-const POSITION_INSERT_CLASS = "o_sam_one2many_position_insert";
-
 patch(ListRenderer.prototype, {
     /**
-     * Return the handle field when the embedded tree opts in with the
-     * schema-safe ``o_sam_one2many_position_insert`` XML class.
+     * Return the ordering field detected by the active Odoo 17 renderer. The
+     * relational list's handle field is also checked below, but it can be
+     * shared when the same One2many field is rendered more than once. Reading
+     * the active columns prevents handle metadata from leaking between those
+     * renderers.
      *
      * @returns {string | null}
      */
     getPositionInsertField() {
-        const xmlDoc = this.props.archInfo.xmlDoc;
-        const classNames = xmlDoc?.getAttribute("class")?.trim().split(/\s+/) || [];
-        const handleField = xmlDoc
-            ?.querySelector('field[widget="handle"]')
-            ?.getAttribute("name");
-        return classNames.includes(POSITION_INSERT_CLASS) &&
-            handleField === this.props.list.handleField
-            ? handleField
-            : null;
+        const handleColumns = (this.state?.columns || []).filter(
+            (column) => column.type === "field" && column.widget === "handle"
+        );
+        return handleColumns.length === 1 ? handleColumns[0].name : null;
     },
 
     /**

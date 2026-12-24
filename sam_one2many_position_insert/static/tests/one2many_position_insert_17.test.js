@@ -6,19 +6,20 @@ import {
     editInput,
     getFixture,
     getNodesTextContent,
+    nextTick,
 } from "@web/../tests/helpers/utils";
 import { makeView, setupViewRegistries } from "@web/../tests/views/helpers";
 
-import "@sam_one2many_position_insert/js/list_renderer_position_insert";
+import "@sam_one2many_position_insert/js/list_renderer_position_insert_17";
 
 let serverData;
 let target;
 
-const enabledArch = `
+const compatibleArch = `
     <form>
         <field name="name"/>
         <field name="line_ids">
-            <tree editable="bottom" class="o_sam_one2many_position_insert">
+            <tree editable="bottom">
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
             </tree>
@@ -26,7 +27,7 @@ const enabledArch = `
     </form>
 `;
 
-QUnit.module("One2many Position Insert", (hooks) => {
+QUnit.module("One2many Position Insert — Universal Odoo 17", (hooks) => {
     hooks.beforeEach(() => {
         target = getFixture();
         setupViewRegistries();
@@ -62,7 +63,7 @@ QUnit.module("One2many Position Insert", (hooks) => {
                 "sam.position.line": {
                     fields: {
                         display_name: { string: "Display Name", type: "char" },
-                        name: { string: "Name", type: "char" },
+                        name: { string: "Name", type: "char", required: true },
                         sequence: {
                             string: "Sequence",
                             type: "integer",
@@ -111,13 +112,13 @@ QUnit.module("One2many Position Insert", (hooks) => {
         };
     });
 
-    QUnit.test("inserts below the selected saved One2many row", async (assert) => {
+    QUnit.test("inserts immediately below a selected saved One2many row", async (assert) => {
         await makeView({
             type: "form",
             resModel: "sam.position.parent",
             resId: 1,
             serverData,
-            arch: enabledArch,
+            arch: compatibleArch,
         });
 
         assert.containsN(target, "button.o_sam_one2many_position_insert", 4);
@@ -125,6 +126,18 @@ QUnit.module("One2many Position Insert", (hooks) => {
 
         assert.containsN(target, ".o_data_row", 5);
         assert.hasClass(target.querySelectorAll(".o_data_row")[2], "o_selected_row");
+    });
+
+    QUnit.test("saves and preserves the positioned row order", async (assert) => {
+        await makeView({
+            type: "form",
+            resModel: "sam.position.parent",
+            resId: 1,
+            serverData,
+            arch: compatibleArch,
+        });
+
+        await click(target.querySelectorAll("button.o_sam_one2many_position_insert")[1]);
         await editInput(
             target,
             ".o_selected_row .o_field_widget[name=name] input",
@@ -138,12 +151,12 @@ QUnit.module("One2many Position Insert", (hooks) => {
         );
     });
 
-    QUnit.test("supports virtual lines on an unsaved parent", async (assert) => {
+    QUnit.test("supports virtual rows on an unsaved parent", async (assert) => {
         await makeView({
             type: "form",
             resModel: "sam.position.parent",
             serverData,
-            arch: enabledArch,
+            arch: compatibleArch,
         });
 
         await click(target, ".o_field_x2many_list_row_add a");
@@ -160,6 +173,27 @@ QUnit.module("One2many Position Insert", (hooks) => {
         assert.hasClass(target.querySelectorAll(".o_data_row")[1], "o_selected_row");
     });
 
+    QUnit.test("hides when inline editing is disabled", async (assert) => {
+        await makeView({
+            type: "form",
+            resModel: "sam.position.parent",
+            resId: 1,
+            serverData,
+            arch: `
+                <form>
+                    <field name="line_ids">
+                        <tree>
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                        </tree>
+                    </field>
+                </form>
+            `,
+        });
+
+        assert.containsNone(target, "button.o_sam_one2many_position_insert");
+    });
+
     QUnit.test("hides when the One2many is readonly", async (assert) => {
         await makeView({
             type: "form",
@@ -169,7 +203,7 @@ QUnit.module("One2many Position Insert", (hooks) => {
             arch: `
                 <form>
                     <field name="line_ids" readonly="1">
-                        <tree editable="bottom" class="o_sam_one2many_position_insert">
+                        <tree editable="bottom">
                             <field name="sequence" widget="handle"/>
                             <field name="name"/>
                         </tree>
@@ -182,7 +216,7 @@ QUnit.module("One2many Position Insert", (hooks) => {
         assert.containsNone(target, "button[name=delete]");
     });
 
-    QUnit.test("follows disabled delete access", async (assert) => {
+    QUnit.test("follows disabled delete and standard row actions", async (assert) => {
         await makeView({
             type: "form",
             resModel: "sam.position.parent",
@@ -191,11 +225,7 @@ QUnit.module("One2many Position Insert", (hooks) => {
             arch: `
                 <form>
                     <field name="line_ids">
-                        <tree
-                            editable="bottom"
-                            delete="0"
-                            class="o_sam_one2many_position_insert"
-                        >
+                        <tree editable="bottom" delete="0">
                             <field name="sequence" widget="handle"/>
                             <field name="name"/>
                         </tree>
@@ -208,7 +238,7 @@ QUnit.module("One2many Position Insert", (hooks) => {
         assert.containsNone(target, "button[name=delete]");
     });
 
-    QUnit.test("requires create access", async (assert) => {
+    QUnit.test("hides when record creation is disabled", async (assert) => {
         await makeView({
             type: "form",
             resModel: "sam.position.parent",
@@ -217,7 +247,7 @@ QUnit.module("One2many Position Insert", (hooks) => {
             arch: `
                 <form>
                     <field name="line_ids">
-                        <tree editable="bottom" create="0" class="o_sam_one2many_position_insert">
+                        <tree editable="bottom" create="0">
                             <field name="sequence" widget="handle"/>
                             <field name="name"/>
                         </tree>
@@ -230,7 +260,153 @@ QUnit.module("One2many Position Insert", (hooks) => {
         assert.containsN(target, "button[name=delete]", 4);
     });
 
-    QUnit.test("does not affect trees without the opt-in class", async (assert) => {
+    QUnit.test("activates automatically without module-specific XML", async (assert) => {
+        await makeView({
+            type: "form",
+            resModel: "sam.position.parent",
+            resId: 1,
+            serverData,
+            arch: compatibleArch,
+        });
+
+        assert.containsN(target, "button.o_sam_one2many_position_insert", 4);
+        assert.containsN(target, "button[name=delete]", 4);
+    });
+
+    QUnit.test("rejects a list without a valid handle field", async (assert) => {
+        await makeView({
+            type: "form",
+            resModel: "sam.position.parent",
+            resId: 1,
+            serverData,
+            arch: `
+                <form>
+                    <field name="line_ids">
+                        <tree editable="bottom">
+                            <field name="sequence"/>
+                            <field name="name"/>
+                        </tree>
+                    </field>
+                </form>
+            `,
+        });
+
+        assert.containsNone(target, "button.o_sam_one2many_position_insert");
+        assert.containsN(target, "button[name=delete]", 4);
+    });
+
+    QUnit.test("rejects Many2many fields", async (assert) => {
+        await makeView({
+            type: "form",
+            resModel: "sam.position.parent",
+            resId: 1,
+            serverData,
+            arch: `
+                <form>
+                    <field name="tag_ids">
+                        <tree editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                        </tree>
+                    </field>
+                </form>
+            `,
+        });
+
+        assert.containsNone(target, "button.o_sam_one2many_position_insert");
+    });
+
+    QUnit.test("rejects standalone list views", async (assert) => {
+        await makeView({
+            type: "list",
+            resModel: "sam.position.line",
+            serverData,
+            arch: `
+                <tree editable="bottom">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                </tree>
+            `,
+        });
+
+        assert.containsNone(target, "button.o_sam_one2many_position_insert");
+    });
+
+    QUnit.test("keeps invalid required rows in edit mode", async (assert) => {
+        await makeView({
+            type: "form",
+            resModel: "sam.position.parent",
+            resId: 1,
+            serverData,
+            arch: compatibleArch,
+        });
+
+        await click(target, ".o_field_x2many_list_row_add a");
+        assert.containsN(target, ".o_data_row", 5);
+        await click(target.querySelector("button.o_sam_one2many_position_insert"));
+
+        assert.containsN(target, ".o_data_row", 5);
+        assert.hasClass(target.querySelectorAll(".o_data_row")[4], "o_selected_row");
+    });
+
+    QUnit.test("prevents duplicate insertion from rapid repeated clicks", async (assert) => {
+        await makeView({
+            type: "form",
+            resModel: "sam.position.parent",
+            resId: 1,
+            serverData,
+            arch: compatibleArch,
+        });
+
+        const button = target.querySelectorAll("button.o_sam_one2many_position_insert")[1];
+        button.click();
+        button.click();
+        await nextTick();
+        await nextTick();
+
+        assert.containsN(target, ".o_data_row", 5);
+        assert.hasClass(target.querySelectorAll(".o_data_row")[2], "o_selected_row");
+    });
+
+    QUnit.test("supports multiple consecutive positioned insertions", async (assert) => {
+        await makeView({
+            type: "form",
+            resModel: "sam.position.parent",
+            resId: 1,
+            serverData,
+            arch: compatibleArch,
+        });
+
+        await click(target.querySelectorAll("button.o_sam_one2many_position_insert")[1]);
+        await editInput(
+            target,
+            ".o_selected_row .o_field_widget[name=name] input",
+            "First Insert"
+        );
+        await click(
+            target.querySelector(".o_selected_row button.o_sam_one2many_position_insert")
+        );
+        await editInput(
+            target,
+            ".o_selected_row .o_field_widget[name=name] input",
+            "Second Insert"
+        );
+        await clickSave(target);
+
+        assert.deepEqual(
+            getNodesTextContent(target.querySelectorAll(".o_data_cell[name=name]")),
+            [
+                "Product A",
+                "Product B",
+                "First Insert",
+                "Second Insert",
+                "Product C",
+                "Product D",
+            ]
+        );
+    });
+
+    QUnit.test("keeps automatic handle detection isolated per rendered field", async (assert) => {
         await makeView({
             type: "form",
             resModel: "sam.position.parent",
@@ -244,52 +420,8 @@ QUnit.module("One2many Position Insert", (hooks) => {
                             <field name="name"/>
                         </tree>
                     </field>
-                </form>
-            `,
-        });
-
-        assert.containsNone(target, "button.o_sam_one2many_position_insert");
-        assert.containsN(target, "button[name=delete]", 4);
-    });
-
-    QUnit.test("requires an integer handle field", async (assert) => {
-        await makeView({
-            type: "form",
-            resModel: "sam.position.parent",
-            resId: 1,
-            serverData,
-            arch: `
-                <form>
                     <field name="line_ids">
-                        <tree editable="bottom" class="o_sam_one2many_position_insert">
-                            <field name="sequence"/>
-                            <field name="name"/>
-                        </tree>
-                    </field>
-                </form>
-            `,
-        });
-
-        assert.containsNone(target, "button.o_sam_one2many_position_insert");
-        assert.containsN(target, "button[name=delete]", 4);
-    });
-
-    QUnit.test("keeps handle detection isolated per repeated field", async (assert) => {
-        await makeView({
-            type: "form",
-            resModel: "sam.position.parent",
-            resId: 1,
-            serverData,
-            arch: `
-                <form>
-                    <field name="line_ids">
-                        <tree editable="bottom" class="o_sam_one2many_position_insert">
-                            <field name="sequence" widget="handle"/>
-                            <field name="name"/>
-                        </tree>
-                    </field>
-                    <field name="line_ids">
-                        <tree editable="bottom" class="o_sam_one2many_position_insert">
+                        <tree editable="bottom">
                             <field name="sequence"/>
                             <field name="name"/>
                         </tree>
@@ -302,26 +434,5 @@ QUnit.module("One2many Position Insert", (hooks) => {
         assert.strictEqual(lists.length, 2);
         assert.containsN(lists[0], "button.o_sam_one2many_position_insert", 4);
         assert.containsNone(lists[1], "button.o_sam_one2many_position_insert");
-    });
-
-    QUnit.test("does not activate on Many2many fields", async (assert) => {
-        await makeView({
-            type: "form",
-            resModel: "sam.position.parent",
-            resId: 1,
-            serverData,
-            arch: `
-                <form>
-                    <field name="tag_ids">
-                        <tree editable="bottom" class="o_sam_one2many_position_insert">
-                            <field name="sequence" widget="handle"/>
-                            <field name="name"/>
-                        </tree>
-                    </field>
-                </form>
-            `,
-        });
-
-        assert.containsNone(target, "button.o_sam_one2many_position_insert");
     });
 });

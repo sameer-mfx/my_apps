@@ -12,14 +12,16 @@ class TestOne2manyPositionInsertModule(TransactionCase):
         manifest = get_manifest(MODULE)
 
         self.assertEqual(manifest["version"], "17.0.1.0.0")
-        self.assertIn("web", manifest["depends"])
+        self.assertEqual(manifest["depends"], ["web"])
         self.assertEqual(manifest["license"], "OPL-1")
+        self.assertEqual(manifest["price"], 19.0)
+        self.assertEqual(manifest["currency"], "USD")
         self.assertIn(
-            f"{MODULE}/static/src/js/list_renderer_position_insert.js",
+            f"{MODULE}/static/src/js/list_renderer_position_insert_17.js",
             manifest["assets"]["web.assets_backend"],
         )
         self.assertIn(
-            f"{MODULE}/static/tests/one2many_position_insert.test.js",
+            f"{MODULE}/static/tests/one2many_position_insert_17.test.js",
             manifest["assets"]["web.qunit_suite_tests"],
         )
 
@@ -28,7 +30,9 @@ class TestOne2manyPositionInsertModule(TransactionCase):
             "static/description/icon.png",
             "static/description/banner.png",
             "static/description/index.html",
-            "static/src/js/list_renderer_position_insert.js",
+            "static/description/screenshot_insert_action.png",
+            "static/description/screenshot_inserted_line.png",
+            "static/src/js/list_renderer_position_insert_17.js",
             "static/src/xml/list_renderer_position_insert.xml",
             "static/src/scss/list_renderer_position_insert.scss",
         )
