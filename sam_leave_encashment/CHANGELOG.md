@@ -4,6 +4,14 @@ All notable changes to the Leave Encashment module are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Changed
+- Standardized the technical package name as `sam_leave_encashment` to match the publisher's Odoo 17 module family
+- Replaced the previous publisher metadata and marketplace branding with the Sameer identity
+- Refreshed the marketplace banner, application icon, description layout, screenshot captions, and accessibility text
+- Preserved the `hr.leave.encashment` model, fields, workflow methods, security behavior, calculations, accounting flow, and module version
+
 ## [17.0.1.1.0] - 2026-02-25
 
 ### Added

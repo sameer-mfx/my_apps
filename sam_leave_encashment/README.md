@@ -1,5 +1,7 @@
 # Leave Encashment for Odoo 17
 
+**Technical name:** `sam_leave_encashment`
+
 Convert unused leave days into monetary compensation with a complete approval workflow and accounting integration.
 
 ## Features
@@ -24,7 +26,7 @@ Convert unused leave days into monetary compensation with a complete approval wo
 ## Module Structure
 
 ```
-mfx_leave_encashment/
+sam_leave_encashment/
 ├── __init__.py
 ├── __manifest__.py
 ├── LICENSE                          # OPL-1
@@ -93,6 +95,6 @@ mfx_leave_encashment/
 
 ## Author
 
-**Macrofix**
-- Website: [macrofix.in](https://macrofix.in)
-- Support: support@macrofix.in
+**Sameer**
+
+Technical support is available through the module purchase channel.

@@ -17,9 +17,8 @@ Key Features:
 - Leave balance validation and automatic allocation deduction
 - Role-based access: Officer (own + direct reports) and Manager (all)
 """,
-    'author': 'Macrofix',
-    'website': 'https://macrofix.in',
-    'support': 'support@macrofix.in',
+    'author': 'Sameer',
+    'maintainer': 'Sameer',
     'category': 'Human Resources/Time Off',
     'depends': [
         'hr_holidays',
@@ -46,7 +45,7 @@ Key Features:
         'static/description/screenshot_menu.png',
     ],
     'demo': [],
-    'price': 39.99,
+    'price': 29.99,
     'currency': 'USD',
     'installable': True,
     'application': True,
